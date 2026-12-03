@@ -8,8 +8,8 @@ __pycache__/
 .cache/
 
 # Not part of the submission
-HANDOFF.md
-REPORT.md
+/HANDOFF.md
+/REPORT.md
 outputs/eval/*/videos/
 !outputs/eval/smolvla_spatial_020000_n10_seed1000/videos/
 outputs/eval/smoke/
