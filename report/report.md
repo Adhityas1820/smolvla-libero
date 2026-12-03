@@ -126,3 +126,7 @@ I first did a trail run with --policy.n_action_steps=25 and --policy.n_action_st
 - **Stove (task 7): 40% -> 80-100%** at 24 or less (mostly 100%). **Drawer (task 4): 50% -> 70-100%** at 4-18 (mostly 90%). Seeing the miss sooner fixes these.
 - **Ramekin (task 5) stays 10-50% at every value.** Replanning does not fix it: a different failure (the grasp itself), and the demos never show a recovery.
 - n = 10 gave 79% again, the same as the hand run: same seed reproduces.
+
+---
+
+Code, logs and videos: https://github.com/Adhityas1820/smolvla-libero
