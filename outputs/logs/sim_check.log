@@ -1,0 +1,50 @@
+
+# 2026-11-27T22:57:50
+# C:\Users\adhit\Downloads\SystemsTest2\smolvla-libero\.venv\Scripts\python.exe scripts/sim_smoke_test.py --suite libero_spatial --out outputs\sim_check
+C:\Users\adhit\Downloads\SystemsTest2\smolvla-libero\.venv\Lib\site-packages\robosuite\__init__.py:33: SyntaxWarning: invalid escape sequence '\ '
+  /[_]\  [~]\/    |//  |
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python C:\Users\adhit\Downloads\SystemsTest2\smolvla-libero\.venv\Lib\site-packages\robosuite/scripts/setup_macros.py (__init__.py:9)
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+libero_spatial: 10 tasks
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at C:\Users\adhit\.cache\libero\assets
+  [0] ok     8.0 steps/s  pick up the black bowl between the plate and the ramekin and place it on the plate
+  wrote outputs\sim_check\libero_spatial_task0_random.mp4
+  [1] ok    58.5 steps/s  pick up the black bowl next to the ramekin and place it on the plate
+  [2] ok    57.4 steps/s  pick up the black bowl from table center and place it on the plate
+  [3] ok    55.7 steps/s  pick up the black bowl on the cookie box and place it on the plate
+  [4] ok    51.2 steps/s  pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+  [5] ok    53.6 steps/s  pick up the black bowl on the ramekin and place it on the plate
+  [6] ok    57.2 steps/s  pick up the black bowl next to the cookie box and place it on the plate
+  [7] ok    54.7 steps/s  pick up the black bowl on the stove and place it on the plate
+  [8] ok    55.8 steps/s  pick up the black bowl next to the plate and place it on the plate
+  [9] ok    52.7 steps/s  pick up the black bowl on the wooden cabinet and place it on the plate
+SIM OK
+# exit code 0
+
+# 2026-12-01T18:23:11
+# C:\Adhitya\Coding\smolvla-libero\.venv\Scripts\python.exe scripts/sim_smoke_test.py --suite libero_spatial --out outputs\sim_check
+C:\Adhitya\Coding\smolvla-libero\.venv\Lib\site-packages\robosuite\__init__.py:33: SyntaxWarning: invalid escape sequence '\ '
+  /[_]\  [~]\/    |//  |
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+[robosuite WARNING] To setup, run: python C:\Adhitya\Coding\smolvla-libero\.venv\Lib\site-packages\robosuite/scripts/setup_macros.py (__init__.py:9)
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+libero_spatial: 10 tasks
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at C:\Users\adhit\.cache\libero\assets
+  [0] ok     4.4 steps/s  pick up the black bowl between the plate and the ramekin and place it on the plate
+  wrote outputs\sim_check\libero_spatial_task0_random.mp4
+  [1] ok    25.7 steps/s  pick up the black bowl next to the ramekin and place it on the plate
+  [2] ok    25.6 steps/s  pick up the black bowl from table center and place it on the plate
+  [3] ok    24.4 steps/s  pick up the black bowl on the cookie box and place it on the plate
+  [4] ok    21.6 steps/s  pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate
+  [5] ok    22.6 steps/s  pick up the black bowl on the ramekin and place it on the plate
+  [6] ok    25.6 steps/s  pick up the black bowl next to the cookie box and place it on the plate
+  [7] ok    25.0 steps/s  pick up the black bowl on the stove and place it on the plate
+  [8] ok    24.5 steps/s  pick up the black bowl next to the plate and place it on the plate
+  [9] ok    24.1 steps/s  pick up the black bowl on the wooden cabinet and place it on the plate
+SIM OK
+# exit code 0

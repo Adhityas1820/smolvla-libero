@@ -1,0 +1,56 @@
+{
+  "suite": "libero_spatial",
+  "mujoco_gl": "glfw",
+  "tasks": [
+    {
+      "id": 0,
+      "language": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "steps_per_s": 4.4
+    },
+    {
+      "id": 1,
+      "language": "pick up the black bowl next to the ramekin and place it on the plate",
+      "steps_per_s": 25.7
+    },
+    {
+      "id": 2,
+      "language": "pick up the black bowl from table center and place it on the plate",
+      "steps_per_s": 25.6
+    },
+    {
+      "id": 3,
+      "language": "pick up the black bowl on the cookie box and place it on the plate",
+      "steps_per_s": 24.4
+    },
+    {
+      "id": 4,
+      "language": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "steps_per_s": 21.6
+    },
+    {
+      "id": 5,
+      "language": "pick up the black bowl on the ramekin and place it on the plate",
+      "steps_per_s": 22.6
+    },
+    {
+      "id": 6,
+      "language": "pick up the black bowl next to the cookie box and place it on the plate",
+      "steps_per_s": 25.6
+    },
+    {
+      "id": 7,
+      "language": "pick up the black bowl on the stove and place it on the plate",
+      "steps_per_s": 25.0
+    },
+    {
+      "id": 8,
+      "language": "pick up the black bowl next to the plate and place it on the plate",
+      "steps_per_s": 24.5
+    },
+    {
+      "id": 9,
+      "language": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "steps_per_s": 24.1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+.venv/
+cache/
+models/
+data/libero/
+outputs/train/
+__pycache__/
+*.pyc
+.cache/
+
+# Not part of the submission
+HANDOFF.md
+REPORT.md
+outputs/eval/*/videos/
+!outputs/eval/smolvla_spatial_020000_n10_seed1000/videos/
+outputs/eval/smoke/
+report/images/*.gif
+report/images/stock_contact_sheet.png
+report/images/stock_baseline.png
+.stignore

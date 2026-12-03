@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmolVLA, visually</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314b8a6'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='800' font-size='16' fill='%230a0e1a'>V</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e1a; --panel:#111829; --panel2:#0d1322; --line:#1f2a44; --text:#e6ebf5; --muted:#8391b0; --dim:#3a4664;
+  --img:#60a5fa; --txt:#facc15; --st:#fb923c; --vlm:#5eead4; --exp:#a78bfa; --act:#f472b6; --noise:#f87171; --ok:#4ade80;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Space Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#1b2450 0%,transparent 60%),radial-gradient(900px 500px at -10% 60%,#2a1748 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--text);font-family:var(--sans);min-height:100vh}
+.wrap{max-width:1360px;margin:0 auto;padding:22px 22px 80px}
+header{margin-bottom:16px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.16em;color:var(--vlm);text-transform:uppercase}
+h1{margin:6px 0 4px;font-size:30px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--vlm),#818cf8,var(--exp));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px;max-width:820px;line-height:1.55}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.lv{flex:1;min-width:170px;text-align:left;font-family:var(--sans);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);cursor:pointer;transition:.2s}
+.lv b{display:block;color:var(--text);font-size:15px;margin-top:2px}
+.lv small{font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.lv:hover{border-color:#36446a}
+.lv.on{border-color:transparent;background:linear-gradient(135deg,rgba(20,184,166,.25),rgba(99,102,241,.25));box-shadow:0 0 0 1px #6366f1 inset;color:var(--text)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media (max-width:1100px){.main{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel{background:linear-gradient(180deg,rgba(17,24,41,.92),rgba(13,19,34,.92));border:1px solid var(--line);border-radius:14px;padding:15px 16px;min-width:0}
+.ptitle{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hid{display:none!important}
+svg.fig{width:100%;height:auto;display:block}
+.btn{font-family:var(--sans);font-weight:600;font-size:14px;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:7px 12px;border-radius:9px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:#36446a;background:#16203a}
+.btn.primary{background:linear-gradient(135deg,#14b8a6,#6366f1);border-color:transparent;min-width:92px}
+.btn.on{border-color:var(--vlm);color:var(--vlm)}
+.ctrl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ctrl .info{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.ctrl label{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+input[type=range]{accent-color:var(--vlm);width:180px}
+select{font-family:var(--mono);font-size:12.5px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
+.eqs{margin-top:12px;font-family:var(--mono);font-size:13.5px;line-height:1.9;color:#c3cbe0;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;overflow-x:auto}
+.eqs .c{color:var(--muted);font-size:12px;font-family:var(--sans)}
+.tip{margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.55;color:#c3cbe0;min-height:64px}
+.tip b{color:var(--text)}
+.story h2{margin:0 0 8px;font-size:19px}
+.story p{margin:0 0 10px;color:#c3cbe0;font-size:14.5px;line-height:1.6}
+.story p b{color:var(--text)}
+.story ul{margin:0 0 10px;padding-left:18px;color:#c3cbe0;font-size:14px;line-height:1.6}
+.story .try{border-left:3px solid var(--txt);padding:6px 10px;background:rgba(250,204,21,.07);border-radius:0 8px 8px 0;font-size:13.5px;color:#e9dca0;line-height:1.5;margin-top:8px}
+.story .warn{border-left:3px solid var(--noise);padding:6px 10px;background:rgba(248,113,113,.07);border-radius:0 8px 8px 0;font-size:13.5px;color:#f5c2c2;line-height:1.5;margin-top:8px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin-top:6px}
+.facts dt{font-family:var(--mono);color:var(--muted)}
+.facts dd{margin:0;font-family:var(--mono);color:var(--text)}
+.I{color:var(--img)} .T{color:var(--txt)} .S{color:var(--st)} .V{color:var(--vlm)} .E{color:var(--exp)} .A{color:var(--act)} .N{color:var(--noise)} .G{color:var(--ok)}
+.story .I,.story .T,.story .S,.story .V,.story .E,.story .A,.story .N,.story .G{font-weight:700}
+kbd{font:600 12px var(--mono);background:#16203a;border:1px solid #2b3757;border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:var(--text)}
+/* svg text */
+.lab{font:700 14px var(--sans);text-anchor:middle;dominant-baseline:central}
+.sm{font:600 11px var(--mono);text-anchor:middle;dominant-baseline:central;fill:#c3cbe0}
+.xs{font:500 10px var(--mono);text-anchor:middle;dominant-baseline:central;fill:var(--muted)}
+.ann{font:500 12px var(--sans);fill:var(--muted)}
+.wire{fill:none;stroke:#56637f;stroke-width:2.2}
+.flow{stroke-dasharray:5 6;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-22}}
+.lay rect{transition:fill .15s,stroke .15s}
+.lay{cursor:pointer}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.twocol{grid-template-columns:1fr}}
+.slots{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:6px 0 2px}
+.slots div{height:22px;border-radius:3px;background:#141c30;border:1px solid #1c2540;font:600 9px var(--mono);display:grid;place-items:center;color:transparent}
+.slots div.on{color:#0a0e1a}
+.rowlab{font:600 12px var(--mono);color:var(--muted);margin-top:10px}
+.pbar{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+.pbar div{display:grid;place-items:center;font:600 12px var(--mono);color:#0a0e1a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Interactive · numbers are SmolVLA's real sizes</div>
+    <h1><span>SmolVLA</span>, one box at a time</h1>
+    <div class="sub">How a 450M-parameter vision-language-action model turns two camera images, an instruction and the robot's state into 50 arm movements, and what fine-tuning on LIBERO actually changes. Keys: <kbd>1</kbd>–<kbd>6</kbd> pick a level, <kbd>←</kbd> <kbd>→</kbd> step, <kbd>Space</kbd> play.</div>
+  </header>
+
+  <div class="levels" id="levels">
+    <button class="lv" data-l="1"><small>LEVEL 1</small><b>The control loop</b></button>
+    <button class="lv" data-l="2"><small>LEVEL 2</small><b>Inputs → prefix tokens</b></button>
+    <button class="lv" data-l="3"><small>LEVEL 3</small><b>Two transformers</b></button>
+    <button class="lv" data-l="4"><small>LEVEL 4</small><b>One pass, by shape</b></button>
+    <button class="lv" data-l="5"><small>LEVEL 5</small><b>Noise → actions</b></button>
+    <button class="lv" data-l="6"><small>LEVEL 6</small><b>Training &amp; fine-tuning</b></button>
+  </div>
+
+  <div class="main">
+    <div class="col">
+      <!-- LEVEL 1 -->
+      <section class="panel" data-p="1">
+        <div class="ptitle">One episode in the simulator · robot runs at 20 Hz · time limit 280 steps</div>
+        <svg class="fig" id="loop" viewBox="0 0 900 430"></svg>
+        <div class="ctrl">
+          <button class="btn" data-act="prev">◀</button>
+          <button class="btn primary" data-act="play">▶ Play</button>
+          <button class="btn" data-act="next">▶</button>
+          <span class="info" id="l1info"></span>
+        </div>
+      </section>
+
+      <!-- LEVEL 2 -->
+      <section class="panel hid" data-p="2">
+        <div class="ptitle">Everything the model sees, turned into one row of 177 token vectors (each 960 numbers wide)</div>
+        <div class="ctrl" style="margin:0 0 8px"><label>Task <select id="taskSel"></select></label></div>
+        <svg class="fig" id="tok" viewBox="0 0 900 520"></svg>
+        <div class="tip" id="tokTip">Hover any token or box.</div>
+      </section>
+
+      <!-- LEVEL 3 -->
+      <section class="panel hid" data-p="3">
+        <div class="ptitle">Prefix (VLM, frozen) and suffix (action expert, trained), layer by layer</div>
+        <svg class="fig" id="stk" viewBox="0 0 900 672"></svg>
+        <div class="ctrl">
+          <button class="btn" data-act="prev">◀</button>
+          <button class="btn primary" data-act="play">▶ Play</button>
+          <button class="btn" data-act="next">▶</button>
+          <span class="info" id="l3info"></span>
+        </div>
+        <div class="tip" id="stkTip">Hover a layer to see what it does. Press play to watch one observation: the prefix runs once, then the suffix runs 10 times. <b>Level 4</b> zooms into the right column and shows the shapes (32 → 720 → 32) step by step.</div>
+        <div class="ptitle" style="margin-top:18px">Inside one expert layer · where Q, K and V come from (real weight shapes from the checkpoint)</div>
+        <svg class="fig" id="qkv" viewBox="0 0 900 462"></svg>
+      </section>
+
+      <!-- LEVEL 4 -->
+      <section class="panel hid" data-p="4">
+        <div class="ptitle">The shapes · 32 → 720 → 32, ten times, then 7 numbers per tick to the arm</div>
+        <svg class="fig" id="shp" viewBox="0 0 900 698"></svg>
+        <div class="ctrl">
+          <button class="btn" data-act="prev">◀</button>
+          <button class="btn primary" data-act="play">▶ Play</button>
+          <button class="btn" data-act="next">▶</button>
+          <span class="info" id="l4sinfo"></span>
+        </div>
+        <div class="tip" id="shpTip"></div>
+        <div class="eqs" id="trace"></div>
+      </section>
+
+      <!-- LEVEL 5 -->
+      <section class="panel hid" data-p="5">
+        <div class="ptitle">Flow matching · 50 actions start as noise and are refined in 10 steps</div>
+        <svg class="fig" id="flw" viewBox="0 0 900 440"></svg>
+        <div class="ctrl">
+          <button class="btn" data-act="prev">◀</button>
+          <button class="btn primary" data-act="play">▶ Play</button>
+          <button class="btn" data-act="next">▶</button>
+          <button class="btn" id="reseed">🎲 New noise</button>
+          <span class="info" id="l4info"></span>
+        </div>
+        <div class="eqs" id="flwEq"></div>
+      </section>
+
+      <!-- LEVEL 6 -->
+      <section class="panel hid" data-p="6">
+        <div class="twocol">
+          <div>
+            <div class="ptitle">One training step (what the loss compares)</div>
+            <svg class="fig" id="trn" viewBox="0 0 440 330"></svg>
+            <div class="ctrl"><label>noise level t <input type="range" id="tSl" min="0" max="1" step="0.01" value="0.6"></label><span class="info" id="tInfo"></span></div>
+            <div class="eqs" id="trnEq"></div>
+          </div>
+          <div>
+            <div class="ptitle">What changes between robots</div>
+            <div class="ctrl" style="margin:0 0 4px">
+              <button class="btn on" id="robLib">LIBERO (Franka)</button>
+              <button class="btn" id="robSo">SO-100 (pretraining)</button>
+            </div>
+            <div class="rowlab">state in · 32 slots, the rest zero-padded</div><div class="slots" id="slState"></div>
+            <div class="rowlab">action out · 32 slots, only the first few are read</div><div class="slots" id="slAct"></div>
+            <div class="tip" id="robTip"></div>
+            <div class="rowlab" style="margin-top:14px">450M parameters · which ones learn during fine-tuning</div>
+            <div class="pbar"><div style="flex:350;background:linear-gradient(90deg,#5eead4,#60a5fa)">❄ 350M frozen: vision encoder + 16 VLM layers</div><div style="flex:100;background:var(--exp)">🔥 100M trained</div></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="col">
+      <section class="panel story" id="story"></section>
+      <section class="panel">
+        <div class="ptitle">Real sizes</div>
+        <dl class="facts">
+          <dt>parameters</dt><dd>450M total, 100M trained</dd>
+          <dt>images</dt><dd>2 cams → 512×512 → 64 tokens each</dd>
+          <dt>text</dt><dd>48 tokens (padded)</dd>
+          <dt>state</dt><dd>8 → pad 32 → 1 token</dd>
+          <dt>VLM</dt><dd>16 layers × width 960 (frozen)</dd>
+          <dt>expert</dt><dd>16 layers × width 720</dd>
+          <dt>chunk</dt><dd>50 actions × 32 slots</dd>
+          <dt>denoising</dt><dd>10 steps, Δt = −0.1</dd>
+          <dt>LIBERO action</dt><dd>7 = Δxyz, Δrot, gripper</dd>
+        </dl>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const el=(p,tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+const C={img:'#60a5fa',txt:'#facc15',st:'#fb923c',vlm:'#5eead4',exp:'#a78bfa',act:'#f472b6',noise:'#f87171',ok:'#4ade80',wire:'#56637f',box:'#141c30',line:'#2b3757'};
+function defs(svg){const d=el(svg,'defs',{});
+  [['ar',C.wire],['arV',C.vlm],['arE',C.exp],['arA',C.act]].forEach(([id,c])=>{const m=el(d,'marker',{id:svg.id+id,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:5,markerHeight:5,orient:'auto-start-reverse'});el(m,'path',{d:'M0,0 L10,5 L0,10 z',fill:c})});}
+const mk=(svg,k)=>`url(#${svg.id}${k})`;
+let rng=s=>()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
+function gauss(r){let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+
+const TASKS=['between the plate and the ramekin','next to the ramekin','from table center','on the cookie box','in the top drawer of the wooden cabinet','on the ramekin','next to the cookie box','on the stove','next to the plate','on the wooden cabinet'];
+
+/* ---------- shared: tiny LIBERO scene ---------- */
+function scene(g,x,y,w,h,opt={}){
+  const s=w/500;
+  el(g,'rect',{x,y,width:w,height:h,rx:10*s,fill:'#2a2218',stroke:'#3d3222'});
+  for(let i=1;i<6;i++)el(g,'line',{x1:x,x2:x+w,y1:y+i*h/6,y2:y+i*h/6,stroke:'#33291c','stroke-width':1});
+  const P=(px,py)=>[x+px*s,y+py*s];
+  const plate=P(130,300);el(g,'circle',{cx:plate[0],cy:plate[1],r:34*s,fill:'#e9e4dc',stroke:'#c06868','stroke-width':3*s});
+  el(g,'circle',{cx:plate[0],cy:plate[1],r:22*s,fill:'#f4f1ec'});
+  const ram=P(...(opt.ram||[250,215]));el(g,'circle',{cx:ram[0],cy:ram[1],r:20*s,fill:'#b9bec7',stroke:'#7c828d','stroke-width':2*s});
+  [[400,110,1],[90,110,0],[200,60,0]].forEach(([bx,by,t])=>{const b=P(bx,by);el(g,'circle',{cx:b[0],cy:b[1],r:26*s,fill:'#8a9099',stroke:t&&opt.target?'#facc15':'#5d636c','stroke-width':(t&&opt.target?3:2)*s});el(g,'circle',{cx:b[0],cy:b[1],r:15*s,fill:'#4b5058'})});
+  const ck=P(300,320);el(g,'rect',{x:ck[0]-18*s,y:ck[1]-24*s,width:36*s,height:48*s,rx:3*s,fill:'#b8412e',stroke:'#7a2a1d'});
+  const cab=P(445,300);el(g,'rect',{x:cab[0]-45*s,y:cab[1]-60*s,width:90*s,height:120*s,rx:4*s,fill:'#2b211c',stroke:'#4a3a30'});
+  return {P,s};
+}
+
+/* ================= LEVEL 1: control loop ================= */
+const L1={svg:document.getElementById('loop'),step:0,max:280};
+(function(){
+  const svg=L1.svg;defs(svg);
+  const box=(x,y,w,h,c,t,s)=>{const g=el(svg,'g',{});el(g,'rect',{x,y,width:w,height:h,rx:12,fill:C.box,stroke:c,'stroke-width':2});el(g,'text',{class:'lab',x:x+w/2,y:y+h/2-9,fill:c},t);el(g,'text',{class:'xs',x:x+w/2,y:y+h/2+11},s);return g};
+  L1.b=[box(30,40,180,70,C.img,'Observe','2 images + state + text'),
+        box(260,40,180,70,C.vlm,'VLM prefix','runs once'),
+        box(490,40,180,70,C.exp,'Action expert','runs 10× (denoising)'),
+        box(700,40,180,70,C.act,'Execute','50 actions = 2.5 s')];
+  [[210,75,258],[440,75,488],[670,75,698]].forEach(([a,y,b])=>el(svg,'path',{class:'wire',d:`M${a},${y} H${b}`,'marker-end':mk(svg,'ar')}));
+  el(svg,'path',{class:'wire',d:'M790,110 V150 H120 V112','marker-end':mk(svg,'ar')});
+  el(svg,'text',{class:'ann',x:455,y:166,'text-anchor':'middle'},'after 50 steps: take a fresh look and plan the next chunk');
+  // timeline
+  const X0=40,W=820,Y=250;L1.X0=X0;L1.W=W;
+  el(svg,'text',{class:'ann',x:X0,y:Y-54},'Robot clock (steps of 0.05 s). Each coloured block is one 50-action chunk from one observation.');
+  for(let k=0;k<6;k++){const a=k*50,b=Math.min(280,a+50);
+    const r=el(svg,'rect',{x:X0+a/280*W,y:Y-18,width:(b-a)/280*W-3,height:36,rx:6,fill:rgba(C.act,.12),stroke:rgba(C.act,.4)});
+    el(svg,'text',{class:'xs',x:X0+(a+b)/2/280*W,y:Y,fill:'#f9c4dd',style:'fill:#f9c4dd'},`chunk ${k+1}${b-a<50?' (cut off)':''}`);
+    el(svg,'circle',{cx:X0+a/280*W,cy:Y-30,r:6,fill:C.img});
+  }
+  el(svg,'text',{class:'xs',x:X0,y:Y+32},'0');el(svg,'text',{class:'xs',x:X0+W,y:Y+32},'280');
+  el(svg,'text',{class:'xs',x:X0+50/280*W,y:Y+32},'50');el(svg,'text',{class:'xs',x:X0+100/280*W,y:Y+32},'100');
+  L1.cur=el(svg,'line',{x1:X0,x2:X0,y1:Y-42,y2:Y+22,stroke:'#fff','stroke-width':2.5});
+  el(svg,'circle',{cx:X0+10,cy:Y+62,r:6,fill:C.img});el(svg,'text',{class:'ann',x:X0+22,y:Y+66},'= new observation (cameras + state read, model runs)');
+  // mini arm view
+  const g=el(svg,'g',{});L1.scene=scene(g,560,300,240,120,{target:1});
+  L1.hand=el(svg,'circle',{r:7,fill:'#fff',stroke:'#0a0e1a','stroke-width':2});
+  L1.trail=el(svg,'path',{fill:'none',stroke:C.act,'stroke-width':2,opacity:.8});
+  el(svg,'text',{class:'ann',x:40,y:340},'A good policy: chunk 1 reaches toward the bowl, chunk 2 grasps,');
+  el(svg,'text',{class:'ann',x:40,y:358},'chunks 3–4 carry it to the plate. Success is checked every step,');
+  el(svg,'text',{class:'ann',x:40,y:376},'so the episode ends early once the bowl is on the plate.');
+  el(svg,'text',{class:'ann',x:40,y:400},'The stock model never gets past chunk 1 in a useful way: 0/100.');
+})();
+function l1Path(t){ // hand position over a successful-looking episode (scene coords)
+  const pts=[[250,40],[400,110],[400,110],[300,140],[130,300],[130,300]];const seg=[0,50,80,100,170,190];
+  if(t>=190)return pts[5];let i=0;while(t>seg[i+1])i++;const u=(t-seg[i])/(seg[i+1]-seg[i]);const e=u*u*(3-2*u);
+  return [pts[i][0]+(pts[i+1][0]-pts[i][0])*e,pts[i][1]+(pts[i+1][1]-pts[i][1])*e];}
+function drawL1(){
+  const s=L1.step,x=L1.X0+s/280*L1.W;L1.cur.setAttribute('x1',x);L1.cur.setAttribute('x2',x);
+  const k=Math.floor(Math.min(s,279)/50),inChunk=s%50;
+  L1.b.forEach((b,i)=>b.firstChild.setAttribute('stroke-width',2));
+  const phase=s===280?3:(inChunk===0?0:3);L1.b[phase].firstChild.setAttribute('stroke-width',4);
+  let d='';for(let t=0;t<=Math.min(s,190);t+=2){const p=L1.scene.P(...l1Path(t));d+=(t?'L':'M')+p[0]+','+p[1]}
+  L1.trail.setAttribute('d',d);const p=L1.scene.P(...l1Path(Math.min(s,190)));L1.hand.setAttribute('cx',p[0]);L1.hand.setAttribute('cy',p[1]);
+  document.getElementById('l1info').textContent=`step ${s}/280 · t = ${(s/20).toFixed(2)} s · chunk ${Math.min(k+1,6)} · action ${inChunk+1}/50${s>=190?' · bowl on plate ✓':''}`;
+}
+
+/* ================= LEVEL 2: tokens ================= */
+const L2={svg:document.getElementById('tok')};
+function buildL2(){
+  const svg=L2.svg;svg.innerHTML='';defs(svg);const tip=document.getElementById('tokTip');
+  const hov=(e,html)=>{e.addEventListener('mouseenter',()=>tip.innerHTML=html)};
+  const task=document.getElementById('taskSel').value;
+  const rows=[{y:30,c:C.img,t:'agentview camera',s:'256×256 → resized 512×512'},{y:150,c:C.img,t:'wrist camera',s:'256×256 → resized 512×512'}];
+  rows.forEach((r,i)=>{
+    const g=el(svg,'g',{});
+    if(i===0)scene(g,20,r.y,120,90,{target:1});
+    else{el(g,'rect',{x:20,y:r.y,width:120,height:90,rx:6,fill:'#2a2218'});el(g,'circle',{cx:80,cy:r.y+60,r:34,fill:'#8a9099'});el(g,'circle',{cx:80,cy:r.y+60,r:20,fill:'#4b5058'});el(g,'rect',{x:20,y:r.y,width:28,height:90,fill:'#3a3f48'});el(g,'rect',{x:112,y:r.y,width:28,height:90,fill:'#3a3f48'});}
+    el(svg,'text',{class:'xs',x:80,y:r.y+104},r.t);
+    hov(g,`<b class="I">${r.t}</b>: a 256×256 RGB frame from LIBERO, resized (with padding) to 512×512 before the vision encoder.`);
+    el(svg,'path',{class:'wire',d:`M146,${r.y+45} H186`,'marker-end':mk(svg,'ar')});
+    // 32x32 patch grid
+    const pg=el(svg,'g',{});for(let a=0;a<16;a++)for(let b=0;b<16;b++)el(pg,'rect',{x:192+b*5.5,y:r.y+2+a*5.5,width:4.8,height:4.8,fill:rgba(C.img,.15+.25*((a*7+b*3)%5)/5)});
+    el(svg,'text',{class:'xs',x:236,y:r.y+104},'32×32 = 1024 patches');
+    hov(pg,'<b class="I">SigLIP vision encoder</b> cuts the 512×512 image into 16×16-pixel patches: 32×32 = <b>1024 patches</b>, each becomes a vector. (Grid drawn at half resolution.)');
+    el(svg,'path',{class:'wire',d:`M286,${r.y+45} H326`,'marker-end':mk(svg,'ar')});
+    el(svg,'text',{class:'xs',x:306,y:r.y+32},'pixel');el(svg,'text',{class:'xs',x:306,y:r.y+60},'shuffle ×4');
+    const tg=el(svg,'g',{});for(let a=0;a<8;a++)for(let b=0;b<8;b++){const q=el(tg,'rect',{x:332+b*11,y:r.y+1+a*11,width:9.5,height:9.5,rx:2,fill:rgba(C.img,.35+.5*((a+b)%3)/3)});}
+    el(svg,'text',{class:'xs',x:376,y:r.y+104},'8×8 = 64 tokens');
+    hov(tg,'<b class="I">Pixel shuffle</b> merges each 4×4 block of neighbouring patches into one token: 1024 / 16 = <b>64 image tokens</b> per camera. Fewer tokens = much faster attention. A linear layer maps each to width 960.');
+  });
+  // text
+  const words=('pick up the black bowl '+task+' and place it on the plate').split(' ');
+  el(svg,'text',{class:'ann',x:20,y:282},'instruction (tokenizer splits it into word pieces; shown here as words):');
+  let x=20;const ty=296;const chips=[];
+  words.forEach(w=>{const wd=Math.max(26,w.length*7+10);if(x+wd>880){x=20}const g=el(svg,'g',{});el(g,'rect',{x,y:ty,width:wd,height:22,rx:5,fill:rgba(C.txt,.14),stroke:rgba(C.txt,.5)});el(g,'text',{class:'sm',x:x+wd/2,y:ty+11,style:'fill:#fde68a'},w);hov(g,`Text token <b class="T">"${w}"</b>: the instruction is what tells the model <i>which</i> bowl. Embedded by SmolVLM2's own embedding table.`);x+=wd+4;chips.push(g)});
+  const nPad=48-words.length;const g=el(svg,'g',{});el(g,'rect',{x,y:ty,width:Math.min(860-x,140),height:22,rx:5,fill:'none',stroke:'#3a4664','stroke-dasharray':'4 3'});el(g,'text',{class:'xs',x:x+Math.min(860-x,140)/2,y:ty+11},`+${nPad} pad → 48`);
+  hov(g,`The instruction is padded to a fixed <b class="T">48 tokens</b> (here ${words.length} words + ${nPad} padding, ignored by attention masks).`);
+  // state
+  const sy=350;el(svg,'text',{class:'ann',x:20,y:sy},'robot state: 8 numbers (gripper xyz, rotation, 2 finger positions), zero-padded to 32');
+  const sg=el(svg,'g',{});const sv=[.31,-.12,.88,.02,-.71,.45,.04,-.04];
+  for(let i=0;i<32;i++){el(sg,'rect',{x:20+i*15,y:sy+10,width:13,height:22,rx:3,fill:i<8?rgba(C.st,.25+.6*Math.abs(sv[i])):'#141c30',stroke:i<8?C.st:'#1c2540'})}
+  hov(sg,'<b class="S">State</b>: LIBERO gives 8 numbers. SmolVLA always uses <b>32 slots</b>; the unused 24 are zeros. That is why one model can serve robots with different numbers of joints.');
+  el(svg,'path',{class:'wire',d:`M505,${sy+21} H545`,'marker-end':mk(svg,'ar')});
+  const lg=el(svg,'g',{});el(lg,'rect',{x:550,y:sy+6,width:110,height:30,rx:7,fill:C.box,stroke:C.st});el(lg,'text',{class:'sm',x:605,y:sy+21},'Linear 32→960');
+  hov(lg,'One linear layer turns the 32-slot state into a single 960-wide token. This layer is trained during fine-tuning.');
+  el(svg,'path',{class:'wire',d:`M660,${sy+21} H690`,'marker-end':mk(svg,'ar')});el(svg,'rect',{x:696,y:sy+12,width:18,height:18,rx:3,fill:C.st});el(svg,'text',{class:'xs',x:760,y:sy+21},'1 state token');
+  // prefix bar
+  const by=440;el(svg,'text',{class:'ann',x:20,y:by-12},'the prefix: one row of tokens fed to the VLM');
+  const parts=[[64,C.img,'agentview · 64'],[64,C.img,'wrist · 64'],[48,C.txt,'text · 48'],[1,C.st,'']];let bx=20;const bw=860/177;
+  parts.forEach(([n,c,t],i)=>{const g=el(svg,'g',{});el(g,'rect',{x:bx,y:by,width:n*bw-2,height:34,rx:5,fill:rgba(c,i===1?.45:.6)});if(t)el(g,'text',{class:'sm',x:bx+n*bw/2,y:by+17,style:'fill:#0a0e1a'},t);bx+=n*bw;
+    hov(g,['64 tokens from the scene camera.','64 tokens from the wrist camera.','48 instruction tokens.','1 state token.'][i])});
+  el(svg,'text',{class:'lab',x:450,y:by+58,fill:'#e6ebf5'},'64 + 64 + 48 + 1 = 177 tokens × 960 numbers');
+}
+
+/* ================= LEVEL 3: two stacks ================= */
+const L3={svg:document.getElementById('stk'),step:0};
+// timeline: 0..15 prefix layer i lit; then pass p (0..9), layer j (0..15)
+L3.max=16+10*16;
+(function(){
+  const svg=L3.svg;defs(svg);const tip=document.getElementById('stkTip');
+  const LX=70,LW=300,RX=560,RW=225,Y0=600,LH=26;L3.pre=[];L3.exp=[];L3.kv=[];
+  el(svg,'text',{class:'lab',x:LX+LW/2,y:18,fill:C.vlm},'PREFIX · SmolVLM2 (first 16 of 32 layers)');
+  el(svg,'text',{class:'xs',x:LX+LW/2,y:36},'width 960 · ❄ frozen · runs once per observation');
+  el(svg,'text',{class:'lab',x:RX+RW/2,y:18,fill:C.exp},'SUFFIX · action expert');
+  el(svg,'text',{class:'xs',x:RX+RW/2,y:36},'width 720 · 🔥 trained · runs 10× per observation');
+  for(let i=0;i<16;i++){
+    const y=Y0-i*(LH+4)-LH;
+    const g=el(svg,'g',{class:'lay'});const r=el(g,'rect',{x:LX,y,width:LW,height:LH,rx:6,fill:C.box,stroke:rgba(C.vlm,.45),'stroke-width':1.5});
+    el(g,'text',{class:'sm',x:LX+LW/2,y:y+LH/2},`layer ${i+1} · attention → MLP`);L3.pre.push(r);
+    g.addEventListener('mouseenter',()=>tip.innerHTML=`<b class="V">VLM layer ${i+1}</b>: normal transformer block (15 query heads, 5 key/value heads, MLP 960→2560→960) over the 177 prefix tokens. Frozen. Its <b>keys and values</b> are cached and handed to expert layer ${i+1}; its output vectors feed layer ${i+2>16?'(none: the last layer\'s outputs are never used)':i+2}.`);
+    const self=i%2===0;
+    const g2=el(svg,'g',{class:'lay'});const r2=el(g2,'rect',{x:RX,y,width:RW,height:LH,rx:6,fill:C.box,stroke:rgba(C.exp,.45),'stroke-width':1.5});
+    el(g2,'text',{class:'sm',x:RX+RW/2,y:y+LH/2},`layer ${i+1} · ${self?'self+scene':'cross'} attn → MLP`);L3.exp.push(r2);
+    g2.addEventListener('mouseenter',()=>tip.innerHTML=self?`<b class="E">Expert layer ${i+1} (self-attention type)</b>: the 50 action tokens attend to the cached prefix keys/values <i>and</i> to earlier action tokens, so the 50 actions stay consistent with each other. Then an MLP.`:`<b class="E">Expert layer ${i+1} (cross-attention type)</b>: the 50 action tokens' queries attend only to VLM layer ${i+1}'s keys/values, after re-projecting them through the expert's own trained 320→320 matrices (W′k, W′v; see the diagram below): "what in the scene matters for my motion?" Then an MLP.`);
+    const kv=el(svg,'path',{class:'wire',d:`M${LX+LW},${y+LH/2} H${RX-4}`,'marker-end':mk(svg,'ar'),opacity:.35});L3.kv.push(kv);
+    if(self){el(svg,'text',{class:'xs',x:(LX+LW+RX)/2,y:y+LH/2-7,opacity:.7},'k, v used as-is')}
+    else{const bx=(LX+LW+RX)/2-72;el(svg,'rect',{x:bx,y:y+3,width:144,height:LH-6,rx:4,fill:'#1c1633',stroke:C.exp,'stroke-width':1.2});
+      el(svg,'text',{class:'xs',x:bx+72,y:y+LH/2,style:`fill:${C.exp};font-size:9.5px`},'🔥 k′=W′k·k  v′=W′v·v')}
+  }
+  // bottoms
+  const by=Y0+16;
+  el(svg,'rect',{x:LX,y:by,width:LW,height:34,rx:7,fill:rgba(C.img,.18),stroke:C.img});
+  el(svg,'text',{class:'sm',x:LX+LW/2,y:by+17},'177 prefix tokens (images, text, state)');
+  el(svg,'path',{class:'wire',d:`M${LX+LW/2},${by} V${Y0+2}`,'marker-end':mk(svg,'ar')});
+  el(svg,'rect',{x:RX,y:by,width:RW,height:34,rx:7,fill:rgba(C.noise,.15),stroke:C.noise});
+  L3.inTxt=el(svg,'text',{class:'sm',x:RX+RW/2,y:by+17},'50 noisy actions + t');
+  el(svg,'path',{class:'wire',d:`M${RX+RW/2},${by} V${Y0+2}`,'marker-end':mk(svg,'ar')});
+  el(svg,'text',{class:'xs',x:RX+RW/2,y:by+48},'up-project: Linear 32→720 (+ t) per row');
+  // tops
+  const ty=Y0-16*(LH+4)-6;
+  el(svg,'text',{class:'xs',x:LX+LW/2,y:ty-6},'final outputs: unused (no head on the prefix)');
+  el(svg,'line',{x1:LX+40,x2:LX+LW-40,y1:ty-6,y2:ty-6,stroke:'#f87171','stroke-width':1,opacity:.6});
+  el(svg,'path',{class:'wire',d:`M${RX+RW/2},${ty+4} V${ty-14}`,'marker-end':mk(svg,'ar')});
+  const og=el(svg,'g',{class:'lay'});el(og,'rect',{x:RX-10,y:ty-46,width:RW+20,height:30,rx:7,fill:rgba(C.act,.15),stroke:C.act});
+  el(og,'text',{class:'sm',x:RX+RW/2,y:ty-31},'head: Linear 720→32 → v, 50 × 32');
+  el(svg,'text',{class:'sm',x:RX+RW+24,y:(ty+by)/2,fill:C.exp,style:`fill:${C.exp}`,transform:`rotate(-90 ${RX+RW+24} ${(ty+by)/2})`},'every expert layer: 50 tokens × 720 in → 50 × 720 out');
+  og.addEventListener('mouseenter',()=>tip.innerHTML='<b class="A">action_out_proj</b>: one linear layer, no activation, no softmax. 50 tokens × 32 numbers = the velocity: which way to nudge each action number. The loop does <b>x ← x − 0.1·v</b>.');
+  // loop arrow
+  L3.loop=el(svg,'path',{class:'wire',d:`M${RX+RW+10},${ty-31} H${RX+RW+60} V${by+17} H${RX+RW+4}`,'marker-end':mk(svg,'ar'),stroke:C.act,opacity:.5});
+  L3.passTxt=el(svg,'text',{class:'lab',x:RX+RW+60,y:(ty+by)/2,fill:C.act,transform:`rotate(90 ${RX+RW+72} ${(ty+by)/2})`},'x ← x − 0.1·v, repeat ×10');
+})();
+/* inside-a-layer diagram */
+(function(){
+  const svg=document.getElementById('qkv');defs(svg);
+  const B=(x,y,w,col,l1,l2,strong)=>{el(svg,'rect',{x,y,width:w,height:44,rx:8,fill:strong?rgba(col,.18):C.box,stroke:col,'stroke-width':strong?2.4:1.4});
+    el(svg,'text',{class:'sm',x:x+w/2,y:y+15,style:`fill:${col}`},l1);el(svg,'text',{class:'xs',x:x+w/2,y:y+31},l2)};
+  const A=(d,col)=>el(svg,'path',{class:'wire',d,'marker-end':mk(svg,col==='e'?'arE':col==='v'?'arV':'ar'),stroke:col==='e'?C.exp:col==='v'?C.vlm:C.wire});
+  // ---- CROSS ----
+  el(svg,'text',{class:'lab',x:10,y:16,fill:C.exp,style:'text-anchor:start'},'Cross-attention layer  (expert layers 2, 4, 6 … 16)');
+  let y1=36,y2=104;
+  B(10,y1,130,C.vlm,'VLM layer n input','177 × 960');A(`M140,${y1+22} H160`,'v');
+  B(162,y1,128,C.vlm,'❄ k=Wk·h  v=Wv·h','Wk, Wv: 320 × 960');A(`M290,${y1+22} H310`,'v');
+  B(312,y1,128,C.vlm,'K, V (cached)','177 × 320');A(`M440,${y1+22} H460`,'e');
+  B(462,y1,138,C.exp,'🔥 k′=W′k·k  v′=W′v·v','W′k, W′v: 320 × 320',1);A(`M600,${y1+22} H620`,'e');
+  B(622,y1,100,C.exp,'K′, V′','177 × 320');
+  B(10,y2,130,C.act,'50 action tokens','50 × 720');A(`M140,${y2+22} H160`,'e');
+  B(162,y2,128,C.exp,'🔥 q = Wq·a','Wq: 960 × 720');A(`M290,${y2+22} H310`,'e');
+  B(312,y2,128,C.exp,'Q','50 × 960 (15 heads)');
+  A(`M672,${y1+44} V${y1+60} H760 V${y2-2}`,'e');A(`M440,${y2+22} H736`,'e');
+  B(738,y2-10,152,C.ok,'attention','softmax(Q·K′ᵀ)·V′');el(svg,'text',{class:'xs',x:814,y:y2+44},'→ 50 × 960');
+  el(svg,'text',{class:'ann',x:10,y:y2+76,style:'font-size:12px'},'h = one scene token, a = one action token.   Then:  🔥 Wo 960 → 720   →   + residual   →   🔥 MLP 720 → 2048 → 720   →   50 × 720 out to the next layer');
+  // ---- SELF ----
+  const o=228;el(svg,'line',{x1:10,x2:890,y1:o-30,y2:o-30,stroke:C.line});
+  el(svg,'text',{class:'lab',x:10,y:o-6,fill:C.exp,style:'text-anchor:start'},'Self-attention layer  (expert layers 1, 3, 5 … 15)');
+  y1=o+14;y2=o+82;
+  B(10,y1,130,C.vlm,'VLM layer n input','177 × 960');A(`M140,${y1+22} H160`,'v');
+  B(162,y1,128,C.vlm,'❄ k=Wk·h  v=Wv·h','Wk, Wv: 320 × 960');A(`M290,${y1+22} H310`,'v');
+  B(312,y1,128,C.vlm,'K, V (cached)','177 × 320');A(`M440,${y1+22} H604 V${y1+48} H620`,'v');
+  el(svg,'text',{class:'xs',x:530,y:y1+12},'used as-is, no re-projection');
+  B(10,y2,130,C.act,'50 action tokens','50 × 720');A(`M140,${y2+22} H148`,'e');
+  B(150,y2,152,C.exp,'🔥 q=Wq·a k=Wk·a v=Wv·a','from 720 to 960/320/320');A(`M302,${y2+22} H310`,'e');
+  B(312,y2,128,C.exp,'Q  +  own K, V','50×960 · 50×320');A(`M440,${y2+22} H592 V${y1+66} H620`,'e');
+  B(622,y1+34,100,C.exp,'keys/values','177 + 50 = 227');
+  A(`M376,${y2+44} V${y2+58} H770 V${y2+14}`,'e');el(svg,'text',{class:'xs',x:600,y:y2+66},'Q');
+  A(`M722,${y1+56} H736`,'e');
+  B(738,y1+34,152,C.ok,'attention','Q over 227 keys');el(svg,'text',{class:'xs',x:840,y:y1+90},'actions: causal');
+  el(svg,'text',{class:'ann',x:10,y:y2+92,style:'font-size:12px'},'h = one scene token, a = one action token.   Then:  🔥 Wo 960 → 720   →   + residual   →   🔥 MLP 720 → 2048 → 720   →   50 × 720 out to the next layer');
+  el(svg,'text',{class:'ann',x:10,y:y2+116,style:'font-size:12px;fill:#c3cbe0'},'Every 🔥 matrix is trained in fine-tuning; every ❄ one is frozen. Q always comes from the action tokens: they ask, the scene answers.');
+  el(svg,'text',{class:'ann',x:10,y:y2+134,style:'font-size:12px;fill:#c3cbe0'},'15 query heads share 5 key/value heads (64 numbers each): 15 × 64 = 960 for Q, 5 × 64 = 320 for K and V.');
+})();
+function drawL3(){
+  const s=L3.step;let preDone,pass=-1,lay=-1;
+  if(s<16){preDone=s}else{preDone=16;pass=Math.floor((s-16)/16);lay=(s-16)%16;if(s===L3.max){pass=9;lay=16}}
+  L3.pre.forEach((r,i)=>{r.setAttribute('fill',i<preDone?rgba(C.vlm,i===preDone-1&&s<16?.55:.22):C.box)});
+  L3.exp.forEach((r,i)=>{r.setAttribute('fill',pass>=0&&i<=lay?rgba(C.exp,i===lay?.6:.25):C.box)});
+  L3.kv.forEach((k,i)=>{k.setAttribute('opacity',pass>=0&&i===lay?1:(i<preDone?.6:.2));k.setAttribute('stroke',pass>=0&&i===lay?C.vlm:C.wire)});
+  const t=pass<0?1:(1-pass*0.1);
+  L3.inTxt.textContent=pass<0?'x: 50 noisy actions × 32':`x: 50 × 32 at t=${t.toFixed(1)}`;
+  document.getElementById('l3info').textContent=s<16?`prefix: layer ${s+1}/16 (computed once, K/V cached)`:(s===L3.max?'done: 10 passes → clean 50×7 actions':`suffix pass ${pass+1}/10 (t = ${t.toFixed(1)} → ${(t-0.1).toFixed(1)}) · layer ${lay+1}/16`);
+}
+
+/* ================= LEVEL 4: flow matching ================= */
+const N=50,D=32,SCALE=6.2,START=[110,190],RAM=[255,150];
+function polyPath(wps){const L=[];let tot=0;for(let i=1;i<wps.length;i++){const d=Math.hypot(wps[i][0]-wps[i-1][0],wps[i][1]-wps[i-1][1]);L.push(d);tot+=d}
+  const pts=[];for(let k=1;k<=N;k++){let u=k/N;u=u*u*(3-2*u);let dist=u*tot,i=0;while(i<L.length-1&&dist>L[i]){dist-=L[i];i++}const f=Math.min(1,dist/L[i]);pts.push([wps[i][0]+(wps[i+1][0]-wps[i][0])*f,wps[i][1]+(wps[i+1][1]-wps[i][1])*f])}return pts}
+function modeTarget(wps){const pts=polyPath(wps);const T=[];let prev=START;
+  for(let k=0;k<N;k++){const row=new Array(D).fill(0);row[0]=(pts[k][0]-prev[0])/SCALE;row[1]=(pts[k][1]-prev[1])/SCALE;prev=pts[k];
+    row[2]=k>34?-0.9*Math.sin((k-34)/15*Math.PI/2):0;row[3]=0.15*Math.sin(k/8);row[4]=-0.1;row[5]=0.25*Math.sin(k/12);row[6]=k>=46?1:-1;T.push(row)}return T}
+const MODES=[{name:'upper route (above the ramekin)',T:modeTarget([START,[250,82],[400,110]])},
+             {name:'lower route (below the ramekin)',T:modeTarget([START,[262,228],[400,110]])}];
+const L4={svg:document.getElementById('flw'),step:0,max:10,seed:7};
+function sampleFlow(seed){const r=rng(seed*9973+11);const n=[];for(let k=0;k<N;k++){const row=[];for(let d=0;d<D;d++)row.push(gauss(r));n.push(row)}
+  const xs=[n.map(r=>r.slice())];let x=n.map(r=>r.slice());const ws=[];
+  for(let s=0;s<10;s++){const t=1-s*0.1;
+    // optimal velocity for a 2-mode target: v = (x - E[T|x_t]) / t
+    const lw=MODES.map(m=>{let q=0;for(let k=0;k<N;k++)for(let d=0;d<D;d++){const e=x[k][d]-(1-t)*m.T[k][d];q+=e*e}return -q/(2*t*t)});
+    const mx=Math.max(...lw),w=lw.map(l=>Math.exp(l-mx)),z=w[0]+w[1];const wn=w.map(v=>v/z);ws.push(wn);
+    x=x.map((row,k)=>row.map((v,d)=>{const E=wn[0]*MODES[0].T[k][d]+wn[1]*MODES[1].T[k][d];const vel=(v-E)/t;return v-0.1*vel}));
+    xs.push(x.map(r=>r.slice()))}
+  return {xs,ws}}
+(function(){
+  const svg=L4.svg;defs(svg);
+  const g=el(svg,'g',{});L4.sc=scene(g,20,20,520,395,{target:1,ram:RAM});
+  const s0=L4.sc.P(...START);el(svg,'circle',{cx:s0[0],cy:s0[1],r:8,fill:'#fff'});el(svg,'text',{class:'ann',x:s0[0]+12,y:s0[1]-8,style:'fill:#fff'},'gripper now');
+  const b=L4.sc.P(400,110);el(svg,'text',{class:'ann',x:b[0]-30,y:b[1]+44,style:'fill:#facc15'},'target bowl');
+  const rm=L4.sc.P(...RAM);el(svg,'text',{class:'ann',x:rm[0]-22,y:rm[1]+34},'ramekin');
+  L4.ghost=el(svg,'path',{fill:'none',stroke:C.noise,'stroke-width':1.5,'stroke-dasharray':'3 4',opacity:.5});
+  L4.path=el(svg,'path',{fill:'none',stroke:C.act,'stroke-width':3,'stroke-linejoin':'round'});
+  L4.dots=el(svg,'g',{});
+  // heatmap
+  const HX=585,HY=40,cw=8.6,ch=7;L4.cells=[];
+  el(svg,'text',{class:'ann',x:HX,y:HY-22},'the actual output: 50 actions × 32 slots');
+  ['Δx','Δy','Δz','r1','r2','r3','grip'].forEach((t,d)=>el(svg,'text',{class:'xs',x:HX+d*cw+cw/2,y:HY-8,transform:`rotate(-50 ${HX+d*cw+cw/2} ${HY-8})`,style:'font-size:8px;text-anchor:start'},t));
+  el(svg,'text',{class:'xs',x:HX+7*cw+ (25*cw)/2,y:HY-8},'slots 8–32: padding (ignored)');
+  for(let k=0;k<N;k++){const row=[];for(let d=0;d<D;d++)row.push(el(svg,'rect',{x:HX+d*cw,y:HY+k*ch,width:cw-1,height:ch-1,rx:1}));L4.cells.push(row)}
+  el(svg,'line',{x1:HX+7*cw-.5,x2:HX+7*cw-.5,y1:HY-2,y2:HY+N*ch,stroke:'#fff','stroke-width':1.2,opacity:.7});
+  el(svg,'text',{class:'xs',x:HX-14,y:HY+3},'1');el(svg,'text',{class:'xs',x:HX-14,y:HY+N*ch-4},'50');
+  el(svg,'text',{class:'xs',x:HX-14,y:HY+N*ch/2,transform:`rotate(-90 ${HX-14} ${HY+N*ch/2})`},'action #');
+  L4.wTxt=el(svg,'text',{class:'ann',x:HX,y:HY+N*ch+22},'');
+})();
+function colr(v,on){const a=Math.min(1,Math.abs(v)/1.6);if(!on)return rgba(v>0?'#5eead4':'#f87171',.06+.22*a);return v>0?rgba('#5eead4',.15+.85*a):rgba('#f87171',.15+.85*a)}
+function drawL4(){
+  if(!L4.res||L4.res.seed!==L4.seed){L4.res=sampleFlow(L4.seed);L4.res.seed=L4.seed}
+  const s=L4.step,x=L4.res.xs[s],t=1-s*0.1;
+  const toPath=X=>{let p=START.slice(),d='';const pp=L4.sc.P(...p);d='M'+pp[0]+','+pp[1];X.forEach(r=>{p=[p[0]+r[0]*SCALE,p[1]+r[1]*SCALE];const q=L4.sc.P(...p);d+='L'+q[0]+','+q[1]});return d};
+  L4.path.setAttribute('d',toPath(x));L4.ghost.setAttribute('d',toPath(L4.res.xs[0]));
+  L4.dots.innerHTML='';let p=START.slice();x.forEach((r,k)=>{p=[p[0]+r[0]*SCALE,p[1]+r[1]*SCALE];if(k%7===6||k===N-1){const q=L4.sc.P(...p);el(L4.dots,'circle',{cx:q[0],cy:q[1],r:3,fill:C.act})}});
+  L4.cells.forEach((row,k)=>row.forEach((c,d)=>c.setAttribute('fill',colr(x[k][d],d<7))));
+  const w=s>0?L4.res.ws[s-1]:[.5,.5];const fin=L4.res.ws[9];const m=fin[0]>fin[1]?0:1;
+  L4.wTxt.textContent=s===0?'pure noise: no plan yet':`model's guess: ${(w[0]*100).toFixed(0)}% upper / ${(w[1]*100).toFixed(0)}% lower`;
+  document.getElementById('l4info').textContent=`step ${s}/10 · t = ${t.toFixed(1)}${s===10?' · committed: '+MODES[m].name:''}`;
+  document.getElementById('flwEq').innerHTML=`<span class="c">start (t = 1):</span> x = random noise, 50×32<br>`+
+   `<span class="c">each step:</span> v = expert(x, t, cached prefix K/V)   x ← x − 0.1·v   t ← t − 0.1<br>`+
+   `<span class="c">after 10 steps (t = 0):</span> keep columns 1–7 → un-normalize → send 50 actions to the arm<br>`+
+   `<span class="c">This demo uses the mathematically ideal v for a 2-route task, so you can see it pick one route instead of averaging them.</span>`;
+}
+
+/* ================= LEVEL 4 (new): one pass, by shape ================= */
+// steps: 0..4 = pass 1 stage by stage (x, up, layers, down, update); 5..13 = passes 2..10;
+// 14 = keep 7 columns; 15 = un-normalize; 16..65 = execute row (tick) 1..50
+const STD=[0.3355,0.3784,0.4447,0.0392,0.0634,0.078,0.9988],MEAN=[0.0628,0.0868,-0.0904,0.0005,0.0056,-0.0052,-0.0496]; // real lerobot/libero action stats
+const ANAMES=['Δx','Δy','Δz','Δroll','Δpitch','Δyaw','grip'];
+const LS={svg:document.getElementById('shp'),step:0,max:65,row:0};
+(function(){
+  const svg=LS.svg;defs(svg);const HY=78,RH=5;LS.HY=HY;LS.RH=RH;
+  const mkBlock=(x,cols,cw,col,name,shape,id)=>{const g=el(svg,'g',{});
+    el(g,'text',{class:'lab',x:x+cols*cw/2,y:HY-40,fill:col},name);
+    el(g,'text',{class:'xs',x:x+cols*cw/2,y:HY-22},shape);
+    const cells=[];for(let k=0;k<N;k++){const row=[];for(let d=0;d<cols;d++)row.push(el(g,'rect',{x:x+d*cw,y:HY+k*RH,width:cw-.4,height:RH-.6}));cells.push(row)}
+    el(g,'rect',{x:x-2,y:HY-2,width:cols*cw+4,height:N*RH+4,rx:3,fill:'none',stroke:col,'stroke-width':1.2,opacity:.7});
+    const hl=el(g,'rect',{x:x-4,y:HY,width:cols*cw+8,height:RH,fill:'none',stroke:'#fff','stroke-width':1.6,rx:1.5});
+    const hit=el(g,'rect',{x:x-4,y:HY,width:cols*cw+8,height:N*RH,fill:'transparent',style:'cursor:crosshair'});
+    hit.addEventListener('mousemove',e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());
+      const r=Math.max(0,Math.min(N-1,Math.floor((q.y-HY)/RH)));if(LS.step<16&&r!==LS.row){LS.row=r;drawLS()}});
+    return {g,cells,hl,cols}};
+  const box=(x,w,col,l1,l2,l3)=>{const g=el(svg,'g',{});const y=HY+N*RH/2-40;
+    el(g,'rect',{x,y,width:w,height:80,rx:9,fill:C.box,stroke:col,'stroke-width':1.6});
+    el(g,'text',{class:'sm',x:x+w/2,y:y+20,style:`fill:${col}`},l1);el(g,'text',{class:'sm',x:x+w/2,y:y+40},l2);el(g,'text',{class:'xs',x:x+w/2,y:y+60},l3);
+    return {g}};
+  const arr=(x1,x2)=>el(svg,'path',{class:'wire',d:`M${x1},${HY+N*RH/2} H${x2}`,'marker-end':mk(svg,'ar')});
+  LS.X=mkBlock(30,32,2,C.act,'x = the plan','50 × 32');
+  arr(98,110);LS.b1=box(112,104,C.exp,'action_in_proj','32 → 720','+ noise level t');arr(216,226);
+  LS.H0=mkBlock(230,48,3,C.exp,'hidden','50 × 720 (drawn squeezed)');
+  arr(378,388);LS.b2=box(390,108,C.exp,'16 expert layers','720 → 720','attend to VLM K/V');arr(498,508);
+  LS.H1=mkBlock(512,48,3,C.exp,'hidden','50 × 720');
+  arr(660,670);LS.b3=box(672,104,C.act,'action_out_proj','720 → 32','the "head"');arr(776,786);
+  LS.V=mkBlock(790,32,2,C.noise,'v = correction','50×32 · never sent');
+  // loop arrow V -> X
+  const ly=HY+N*RH+30;
+  LS.loop=el(svg,'path',{class:'wire',d:`M854,${HY+N*RH+4} V${ly} H62 V${HY+N*RH+8}`,'marker-end':mk(svg,'arA'),stroke:C.act});
+  LS.loopTxt=el(svg,'text',{class:'lab',x:450,y:ly-11,fill:C.act},'');
+  el(svg,'text',{class:'xs',x:450,y:ly+12},'only x (50 × 32) goes round; the 720-wide vectors are thrown away');
+  // zoom panel: one row through the pipe
+  const ZY=ly+44;LS.ZY=ZY;
+  el(svg,'line',{x1:20,x2:880,y1:ZY-14,y2:ZY-14,stroke:C.line});
+  LS.zTitle=el(svg,'text',{class:'lab',x:30,y:ZY+6,fill:'#fff',style:'text-anchor:start'},'');
+  const lines=[['x[row]','32 numbers'],['after action_in_proj','720 numbers'],['after 16 layers','720 numbers'],['v[row]: correction','32 numbers'],['final x[row], cols 1–7','7 numbers'],['real action','sent to the arm']];
+  LS.z=lines.map(([a,b],i)=>{const y=ZY+30+i*30+(i===5?56:0);const g=el(svg,'g',{});
+    el(g,'text',{class:'ann',x:30,y:y+5,style:'font-size:12.5px;fill:#c3cbe0'},a);el(g,'text',{class:'xs',x:240,y:y+5,style:'text-anchor:end'},b);
+    const n=i===1||i===2?48:(i>=4?7:32),w=i>=4?86:(n===48?12.6:18.9);const cs=[],ts=[];
+    for(let d=0;d<n;d++){cs.push(el(g,'rect',{x:255+d*w,y:y-8,width:w-1.5,height:18,rx:2}));if(i>=4)ts.push(el(g,'text',{class:'sm',x:255+d*w+w/2,y:y+1,style:'font-size:10.5px'},''))}
+    if(n===48)el(g,'text',{class:'xs',x:255+48*w+6,y:y+1,style:'text-anchor:start'},'…');
+    return {g,cs,ts}});
+  { const ey=ZY+30+4*30+27;LS.eq=el(svg,'g',{});
+    el(LS.eq,'text',{class:'xs',x:240,y:ey,style:'text-anchor:end;fill:#c3cbe0'},'↓ × std + mean');
+    ['std, mean: of each action number','over all 273,465 training timesteps.','Fixed; same values used in evals.'].forEach((t,i)=>el(svg,'text',{class:'xs',x:30,y:ey+17+i*12,style:'text-anchor:start;font-size:9.5px'},t));
+    for(let d=0;d<7;d++){const m=MEAN[d];el(LS.eq,'text',{class:'sm',x:255+d*86+43,y:ey,style:'font-size:10px;fill:#facc15'},`×${STD[d].toFixed(3)} ${m<0?'−':'+'}${Math.abs(m).toFixed(3)}`)} }
+})();
+function hid(pass,layer,r,c){let h=(pass*7919+layer*104729+r*131+c*31337)>>>0;h=(h^(h>>>13))*1274126177>>>0;return ((h&65535)/32768-1)*1.4}
+function drawLS(){
+  if(!L4.res||L4.res.seed!==L4.seed){L4.res=sampleFlow(L4.seed);L4.res.seed=L4.seed}
+  const xs=L4.res.xs,s=LS.step;
+  let pass,sub;if(s<=4){pass=1;sub=s}else if(s<=13){pass=s-3;sub=4}else{pass=10;sub=5}
+  const exec=s>=16,tick=exec?s-16:-1;if(exec)LS.row=tick;const r=LS.row;
+  const x=sub===4||sub===5?xs[pass]:xs[0];
+  const v=xs[pass-1].map((row,k)=>row.map((a,d)=>(a-xs[pass][k][d])/0.1));
+  const vis=(b,on,lit)=>{b.g.setAttribute('opacity',on?(lit?1:.75):.18)};
+  const decode=s>=14;
+  // X block: during decode dim the padding columns; during execute dim rows already sent
+  LS.X.cells.forEach((row,k)=>row.forEach((c,d)=>c.setAttribute('fill',decode&&d>=7?rgba('#5eead4',.04):colr(x[k][d],true))));
+  if(exec)LS.X.cells.forEach((row,k)=>{if(k<tick)row.forEach(c=>c.setAttribute('opacity',.25));else row.forEach(c=>c.setAttribute('opacity',1))});else LS.X.cells.forEach(row=>row.forEach(c=>c.setAttribute('opacity',1)));
+  [LS.H0,LS.H1].forEach((b,j)=>b.cells.forEach((row,k)=>row.forEach((c,d)=>c.setAttribute('fill',colr(hid(pass,j,k,d)*(k===r?1:.8),true)))));
+  LS.V.cells.forEach((row,k)=>row.forEach((c,d)=>c.setAttribute('fill',colr(v[k][d]*0.25,d<7))));
+  vis(LS.X,true,sub===0||sub===4||decode);vis(LS.b1,!decode&&sub>=1,sub===1);vis(LS.H0,!decode&&sub>=1,sub===1);vis(LS.b2,!decode&&sub>=2,sub===2);vis(LS.H1,!decode&&sub>=2,sub===2);
+  vis(LS.b3,!decode&&sub>=3,sub===3);vis(LS.V,!decode&&sub>=3,sub===3);
+  LS.loop.setAttribute('opacity',decode?.15:(sub===4?1:.3));
+  LS.loopTxt.textContent=decode?'loop finished after 10 passes':`x ← x − 0.1·v   ·   pass ${pass} / 10   ·   t = ${(1-(pass-1)*0.1).toFixed(1)} → ${(1-pass*0.1).toFixed(1)}`;
+  [LS.X,LS.H0,LS.H1,LS.V].forEach(b=>b.hl.setAttribute('y',LS.HY+r*LS.RH));
+  // zoom
+  LS.zTitle.textContent=exec?`Tick ${tick+1} / 50  (t = ${((tick+1)/20).toFixed(2)} s): row ${r+1} goes to the arm`:`Follow one action: row ${r+1} of 50  (hover the blocks to pick another)`;
+  LS.eq.setAttribute('opacity',s>=15?1:.15);
+  const zon=[true,sub>=1&&!decode,sub>=2&&!decode,sub>=3&&!decode,decode,s>=15];
+  const zv=[x[r],null,null,v[r]];
+  LS.z.forEach((z,i)=>{z.g.setAttribute('opacity',zon[i]?1:.15);
+    z.cs.forEach((c,d)=>{let val;
+      if(i===0)val=x[r][d];else if(i===1||i===2)val=hid(pass,i-1,r,d);else if(i===3)val=v[r][d]*0.25;else if(i===4)val=xs[10][r][d];else{val=xs[10][r][d]*STD[d]+MEAN[d]}
+      c.setAttribute('fill',i===5?rgba(C.ok,.12+.6*Math.min(1,Math.abs(val)/(d===6?1:STD[d]*2))):colr(val,i===3?d<7:true));
+      if(z.ts.length){const raw=i===4?xs[10][r][d]:xs[10][r][d]*STD[d]+MEAN[d];z.ts[d].textContent=i===5?(d===6?`${ANAMES[d]} ${raw>0?'close':'open'}`:`${ANAMES[d]} ${raw>=0?'+':''}${raw.toFixed(3)}`):`${raw>=0?'+':''}${raw.toFixed(2)}`;z.ts[d].style.fill=i===5?'#e6ebf5':'#0a0e1a'}})});
+  const TIP=[
+   `<b class="A">Pass 1 starts with x = pure random noise</b>, shape 50 × 32. Each row is one future action; each row has 32 slots (LIBERO will only read the first 7).`,
+   `<b class="E">action_in_proj</b> is one linear layer, a 32 × 720 matrix. It runs on every row separately: 32 numbers in, 720 out. The noise level t is mixed in by a small MLP. Now we have 50 tokens of width 720, the expert's working size.`,
+   `<b class="E">16 expert layers</b> (attention + MLP). The shape never changes: 50 × 720 in, 50 × 720 out. Inside, each row's query attends to the VLM's cached K/V (the scene and the instruction) and to earlier rows. This is where all the "thinking" happens.`,
+   `<b class="A">action_out_proj</b>, the "head": one linear layer, a 720 × 32 matrix, no activation, no softmax. Every row: 720 in, 32 out. The result v is a velocity: for each of the 50 × 32 numbers in x, which way and how far to nudge it.`,
+   `<b>Update:</b> x ← x − 0.1·v. That's a plain subtraction on the 50 × 32 grid. The 720-wide vectors from this pass are discarded. The new x (slightly less noisy) goes back to the start for the next pass.`,
+   `Passes 2–10 do exactly the same thing: 32 → 720 → 16 layers → 720 → 32 → subtract. Watch x on the left lose its noise. The VLM never reruns; its K/V are reused every pass.`];
+  let tip;if(s<=4)tip=TIP[s];else if(s<=13)tip=TIP[5]+` (now pass ${pass}/10)`;
+  else if(s===14)tip=`<b>Done looping.</b> x is now a clean 50 × 32 plan. For LIBERO we keep <b>columns 1–7</b> and ignore the 25 padding columns (they only exist so one model fits every robot).`;
+  else if(s===15)tip=`<b>Un-normalize.</b> The model works in normalized units. Each column is converted back with LIBERO's real stats: <b>real = x · std + mean</b> (e.g. Δx std 0.336, mean 0.063). Now each row is 7 commands the controller understands.`;
+  else tip=`<b>Execute.</b> One row per tick at 20 Hz: Δx, Δy, Δz move the hand, Δroll/pitch/yaw rotate it, grip opens (−1) or closes (+1). LIBERO's controller turns that into joint torques. After row 50 (2.5 s) the robot takes new pictures and everything starts again from the VLM.`;
+  document.getElementById('shpTip').innerHTML=tip;
+  { // trace one number: row r, slot 1 (Δx)
+    const f=a=>(a>=0?'+':'')+a.toFixed(2);const done=s<=4?(s===4?1:0):pass;
+    let h=`<span class="c">Follow one number: row ${r+1}, slot 1 (becomes Δx). The head outputs v; the robot gets x.</span><table style="border-collapse:collapse;margin-top:4px;font-size:12.5px"><tr style="color:#8391b0"><td style="padding:1px 14px 1px 0">pass</td><td style="padding:1px 14px">x before</td><td style="padding:1px 14px">head outputs v</td><td style="padding:1px 14px">x after = x − 0.1·v</td></tr>`;
+    for(let p=1;p<=10;p++){const a=xs[p-1][r][0],b=xs[p][r][0],vv=(a-b)/0.1;const cur=(s<=13&&p===pass);const shown=p<=done||cur;
+      h+=`<tr style="${cur?'background:rgba(167,139,250,.18);':''}opacity:${shown?1:.25}"><td style="padding:1px 14px 1px 0">${p}</td><td style="padding:1px 14px">${shown?f(a):'?'}</td><td style="padding:1px 14px;color:#f87171">${(p<=done||(cur&&sub>=3))?f(vv):'?'}</td><td style="padding:1px 14px;color:#f472b6">${p<=done?f(b):'?'}</td></tr>`}
+    h+='</table><span class="c">Here v stays almost constant because this demo uses the ideal straight-line flow; a trained network’s v wobbles a bit from pass to pass.</span><br>';
+    const fin=xs[10][r][0];
+    if(s>=14)h+=`<span class="c">after pass 10:</span> x = ${f(fin)}  →  ${s>=15?`${f(fin)} × ${STD[0]} + ${MEAN[0]} = <b style="color:#4ade80">${f(fin*STD[0]+MEAN[0])}</b>  →  sent as Δx on tick ${r+1}`:'keep (slot 1 of 7)'}`;
+    document.getElementById('trace').innerHTML=h;
+  }
+  document.getElementById('l4sinfo').textContent=s<=13?`pass ${pass}/10 · ${['x in','project up','16 layers','head: project down','update x'][sub]}`:(s===14?'decode: keep 7 columns':s===15?'decode: un-normalize':`executing row ${tick+1}/50`);
+}
+
+/* ================= LEVEL 5 ================= */
+const L5={svg:document.getElementById('trn')};
+(function(){
+  const svg=L5.svg;defs(svg);const g=el(svg,'g',{});L5.sc=scene(g,10,10,420,310,{target:1,ram:RAM});
+  L5.demo=el(svg,'path',{fill:'none',stroke:C.ok,'stroke-width':2.5});
+  L5.noise=el(svg,'path',{fill:'none',stroke:C.noise,'stroke-width':1.5,'stroke-dasharray':'3 4',opacity:.7});
+  L5.mix=el(svg,'path',{fill:'none',stroke:C.exp,'stroke-width':3});
+  const r=rng(42);L5.n=[];for(let k=0;k<N;k++){const row=[];for(let d=0;d<D;d++)row.push(gauss(r));L5.n.push(row)}
+  L5.a=MODES[0].T;
+  const lg=[[C.ok,'demo actions (from the dataset)'],[C.noise,'random noise'],[C.exp,'x_t = t·noise + (1−t)·actions']];
+  lg.forEach(([c,t],i)=>{el(svg,'rect',{x:24,y:250+i*18,width:14,height:4,fill:c});el(svg,'text',{class:'ann',x:44,y:255+i*18,style:'font-size:11px'},t)});
+})();
+function drawL5(){
+  const t=+document.getElementById('tSl').value;
+  const toPath=X=>{let p=START.slice(),q=L5.sc.P(...p),d='M'+q[0]+','+q[1];X.forEach(r=>{p=[p[0]+r[0]*SCALE,p[1]+r[1]*SCALE];q=L5.sc.P(...p);d+='L'+q[0]+','+q[1]});return d};
+  const mix=L5.a.map((row,k)=>row.map((v,d)=>t*L5.n[k][d]+(1-t)*v));
+  L5.demo.setAttribute('d',toPath(L5.a));L5.noise.setAttribute('d',toPath(L5.n));L5.mix.setAttribute('d',toPath(mix));
+  document.getElementById('tInfo').textContent=`t = ${t.toFixed(2)}`;
+  document.getElementById('trnEq').innerHTML=`<span class="c">1. take a real 50-action chunk from a demo + its observation</span><br>`+
+    `<span class="c">2. draw noise and a random t, blend:</span> x_t = ${t.toFixed(2)}·noise + ${(1-t).toFixed(2)}·actions<br>`+
+    `<span class="c">3. the correct answer is the direction from actions to noise:</span> u = noise − actions<br>`+
+    `<span class="c">4. the expert predicts v from (x_t, t, observation);</span> loss = mean (v − u)² over the 50×7 real slots<br>`+
+    `<span class="c">No reward and no success check. This is supervised learning (behavior cloning).</span>`;
+}
+const ROB={lib:{s:8,a:7,tip:'<b>LIBERO</b>: 8 state numbers in, 7 action numbers read out (Δx, Δy, Δz, 3 rotation deltas, gripper). The fine-tune also attaches LIBERO\'s normalization stats (mean/std of each slot), so the numbers mean the right thing.'},
+           so:{s:6,a:6,tip:'<b>SO-100</b> (what smolvla_base was pretrained on): 6 joint angles in, 6 joint targets out. <b>Same 32-slot layers, same weights.</b> Only how many slots are filled/read and the normalization stats differ. That is why the stock model "runs" on LIBERO but moves meaninglessly: 0/100.'}};
+let rob='lib';
+function drawRob(){
+  const r=ROB[rob];['slState','slAct'].forEach((id,j)=>{const c=document.getElementById(id);c.innerHTML='';const n=j?r.a:r.s;
+    for(let i=0;i<32;i++){const d=document.createElement('div');if(i<n){d.className='on';d.style.background=j?C.act:C.st;d.textContent=i+1}c.appendChild(d)}});
+  document.getElementById('robTip').innerHTML=r.tip;
+  document.getElementById('robLib').classList.toggle('on',rob==='lib');document.getElementById('robSo').classList.toggle('on',rob==='so');
+}
+
+/* ================= stories ================= */
+const STORY={
+1:`<h2>Level 1 · The control loop</h2>
+<p>SmolVLA is a <b>policy</b>: a function from what the robot sees to what it should do next. It doesn't plan the whole task at once.</p>
+<p>Each <b class="I">observation</b> (two camera images, the robot's state, the instruction) produces a <b class="A">chunk of 50 actions</b>. The robot executes all 50 at 20 Hz (2.5 s), then looks again.</p>
+<p>So a 280-step episode is at most <b>6 decisions</b>. Each decision runs the VLM once and the action expert 10 times.</p>
+<div class="try">Press play. The blue dots are the only moments the model "looks". Between them the arm runs blind on the plan.</div>`,
+4:`<h2>Level 4 · One pass, by shape</h2>
+<p>Every pass starts and ends with the same thing: <b class="A">x, 50 × 32</b>. One row per future action, 32 numbers per row.</p>
+<ul><li><b>action_in_proj</b> (32 → 720) projects each row <b>up</b> so the transformer has room to think</li>
+<li><b class="E">16 expert layers</b> keep it 50 × 720 while reading the scene through the VLM's K/V</li>
+<li><b>action_out_proj</b>, the "head" (720 → 32), projects <b>down</b> to a velocity v, 50 × 32</li></ul>
+<p>Then <b>x ← x − 0.1·v</b>. The 720-wide vectors are thrown away; only the 32-wide x goes round again. Ten passes.</p>
+<p>After pass 10: keep columns 1–7, un-normalize with LIBERO's mean/std, and play one row per tick at 20 Hz.</p>
+<div class="try">Hover any row to follow that action. Play to the end to watch rows go to the arm one by one.</div>`,
+2:`<h2>Level 2 · Inputs become tokens</h2>
+<p>Like an LLM, everything becomes a row of vectors. The difference is what they come from:</p>
+<ul><li><b class="I">Images</b>: 1024 patches per camera, squeezed to <b>64 tokens</b> by pixel shuffle</li>
+<li><b class="T">Text</b>: the instruction, padded to <b>48 tokens</b></li>
+<li><b class="S">State</b>: 8 numbers, padded to 32, one linear layer, <b>1 token</b></li></ul>
+<p>Together that's the <b>prefix</b>: 177 tokens, each 960 numbers wide.</p>
+<div class="try">Switch tasks. Only the text tokens change. Picking the right bowl depends entirely on reading them.</div>`,
+3:`<h2>Level 3 · Two transformers side by side</h2>
+<p><b class="V">Left (prefix)</b> is the vision-language model: standard attention → MLP blocks over the 177 tokens. It runs <b>once</b>. Its keys and values at every layer are cached. Its final outputs are thrown away.</p>
+<p><b class="E">Right (suffix)</b> is the action expert: the same kind of blocks but narrower (720), over <b>50 action tokens</b>. Layer <i>n</i> reads the prefix's layer-<i>n</i> keys and values. Every other layer also lets the actions look at each other.</p>
+<p>It's <b>not</b> an LLM: no vocabulary, no next token. Its head is one linear layer giving 50 × 32 numbers.</p>
+<div class="try">Play it: the prefix lights up once, then the right stack runs 10 full passes.</div>`,
+5:`<h2>Level 5 · Noise → actions (flow matching)</h2>
+<p>The expert's 32 outputs per action aren't the action. They're a <b>velocity</b>: which way to nudge the current guess.</p>
+<p>Start from <b class="N">pure noise</b> (t = 1). Each step: <b>x ← x − 0.1·v</b>. After 10 steps (t = 0) you have a clean <b class="A">50-action plan</b>. Only the first 7 columns are used for LIBERO.</p>
+<p>There's no softmax and no probability per number. The randomness is in the <b>starting noise</b>, and that's how it handles tasks with several valid answers.</p>
+<div class="try">Hit 🎲 a few times. Different noise commits to different routes (above or below the ramekin) and never to a blurry average that would crash into it.</div>`,
+6:`<h2>Level 6 · Training &amp; fine-tuning</h2>
+<p><b>Training</b> builds noisy examples on purpose: blend a real demo chunk with noise at a random level t. The correct velocity is just <b>noise − actions</b>, and the loss is the squared error. It's plain supervised learning on human demos.</p>
+<p><b>Fine-tuning on LIBERO</b> changes:</p>
+<ul><li>the <b class="E">action expert</b> + small in/out projections (100M params)</li>
+<li>which of the 32 slots are filled/read, and the normalization stats</li></ul>
+<p>The vision encoder and VLM (350M) stay <b class="V">frozen</b>: they already understand images and language.</p>
+<div class="warn">Stock smolvla_base on LIBERO-Spatial: <b>0 / 100</b>. Same weights, but slots 1–7 never meant "move the hand" before fine-tuning.</div>`};
+
+/* ================= controller ================= */
+let level=1,timer=null;
+const LV={1:{o:L1,draw:drawL1,dt:60},3:{o:L3,draw:drawL3,dt:110},4:{o:LS,draw:drawLS,dt:700},5:{o:L4,draw:drawL4,dt:650}};
+function setLevel(l){level=l;stop();
+  document.querySelectorAll('.lv').forEach(b=>b.classList.toggle('on',+b.dataset.l===l));
+  document.querySelectorAll('[data-p]').forEach(p=>p.classList.toggle('hid',+p.dataset.p!==l));
+  document.getElementById('story').innerHTML=STORY[l];
+  if(l===2)buildL2();if(l===6){drawL5();drawRob()}if(LV[l])LV[l].draw();}
+function stepBy(k){const c=LV[level];if(!c)return;c.o.step=Math.max(0,Math.min(c.o.max,c.o.step+k));c.draw()}
+function playBtns(on){document.querySelectorAll('[data-act=play]').forEach(b=>b.textContent=on?'❚❚ Pause':'▶ Play')}
+function stop(){clearTimeout(timer);timer=null;playBtns(false)}
+function play(){const c=LV[level];if(!c)return;if(timer){stop();return}if(c.o.step>=c.o.max)c.o.step=0;playBtns(true);
+  const tick=()=>{if(c.o.step>=c.o.max){stop();return}stepBy(level===1?2:1);timer=setTimeout(tick,level===4&&c.o.step>=15?90:c.dt)};timer=setTimeout(tick,c.dt)}
+document.querySelectorAll('.lv').forEach(b=>b.addEventListener('click',()=>setLevel(+b.dataset.l)));
+document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.act;if(a==='play')play();else{stop();stepBy(a==='next'?(level===1?10:1):(level===1?-10:-1))}}));
+document.getElementById('reseed').addEventListener('click',()=>{L4.seed=Math.floor(Math.random()*1e6);L4.step=0;stop();drawL4();play()});
+document.getElementById('tSl').addEventListener('input',drawL5);
+document.getElementById('robLib').addEventListener('click',()=>{rob='lib';drawRob()});
+document.getElementById('robSo').addEventListener('click',()=>{rob='so';drawRob()});
+const sel=document.getElementById('taskSel');TASKS.forEach((t,i)=>{const o=document.createElement('option');o.value=t;o.textContent=`${i}: …bowl ${t}…`;sel.appendChild(o)});
+sel.addEventListener('change',buildL2);
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key>='1'&&e.key<='6')setLevel(+e.key);else if(e.key==='ArrowRight'){stop();stepBy(level===1?10:1)}else if(e.key==='ArrowLeft'){stop();stepBy(level===1?-10:-1)}else if(e.key===' '){e.preventDefault();play()}});
+setLevel(1);
+})();
+</script>
+</body>
+</html>

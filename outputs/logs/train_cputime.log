@@ -1,0 +1,899 @@
+
+# 2026-12-02T19:57:15
+# C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Scripts\lerobot-train.exe --dataset.repo_id=lerobot/libero --dataset.root=data/libero --dataset.video_backend=torchcodec --output_dir=outputs/train/cputime --job_name=cputime --steps=8 --batch_size=8 --save_freq=1000 --log_freq=1 --num_workers=2 --seed=1000 --policy.device=cuda --policy.push_to_hub=false --policy.vlm_model_name=models/SmolVLM2-500M-Video-Instruct --trackio.enable=false --policy.path=models/smolvla_base "--rename_map={\"observation.images.image\": \"observation.images.camera1\", \"observation.images.image2\": \"observation.images.camera2\"}" --dataset.episodes=[1261,1262,1263,1264,1265,1266,1267,1268,1269,1270,1271,1272,1273,1274,1275,1276,1277,1278,1279,1280,1281,1282,1283,1284,1285,1286,1287,1288,1289,1290,1291,1292,1293,1294,1295,1296,1297,1298,1299,1300,1301,1302,1303,1304,1305,1306,1307,1308,1309,1310,1311,1312,1313,1314,1315,1316,1317,1318,1319,1320,1321,1322,1323,1324,1325,1326,1327,1328,1329,1330,1331,1332,1333,1334,1335,1336,1337,1338,1339,1340,1341,1342,1343,1344,1345,1346,1347,1348,1349,1350,1351,1352,1353,1354,1355,1356,1357,1358,1359,1360,1361,1362,1363,1364,1365,1366,1367,1368,1369,1370,1371,1372,1373,1374,1375,1376,1377,1378,1379,1380,1381,1382,1383,1384,1385,1386,1387,1388,1389,1390,1391,1392,1393,1394,1395,1396,1397,1398,1399,1400,1401,1402,1403,1404,1405,1406,1407,1408,1409,1410,1411,1412,1413,1414,1415,1416,1417,1418,1419,1420,1421,1422,1423,1424,1425,1426,1427,1428,1429,1430,1431,1432,1433,1434,1435,1436,1437,1438,1439,1440,1441,1442,1443,1444,1445,1446,1447,1448,1449,1450,1451,1452,1453,1454,1455,1456,1457,1458,1459,1460,1461,1462,1463,1464,1465,1466,1467,1468,1469,1470,1471,1472,1473,1474,1475,1476,1477,1478,1479,1480,1481,1482,1483,1484,1485,1486,1487,1488,1489,1490,1491,1492,1493,1494,1495,1496,1497,1498,1499,1500,1501,1502,1503,1504,1505,1506,1507,1508,1509,1510,1511,1512,1513,1514,1515,1516,1517,1518,1519,1520,1521,1522,1523,1524,1525,1526,1527,1528,1529,1530,1531,1532,1533,1534,1535,1536,1537,1538,1539,1540,1541,1542,1543,1544,1545,1546,1547,1548,1549,1550,1551,1552,1553,1554,1555,1556,1557,1558,1559,1560,1561,1562,1563,1564,1565,1566,1567,1568,1569,1570,1571,1572,1573,1574,1575,1576,1577,1578,1579,1580,1581,1582,1583,1584,1585,1586,1587,1588,1589,1590,1591,1592,1593,1594,1595,1596,1597,1598,1599,1600,1601,1602,1603,1604,1605,1606,1607,1608,1609,1610,1611,1612,1613,1614,1615,1616,1617,1618,1619,1620,1621,1622,1623,1624,1625,1626,1627,1628,1629,1630,1631,1632,1633,1634,1635,1636,1637,1638,1639,1640,1641,1642,1643,1644,1645,1646,1647,1648,1649,1650,1651,1652,1653,1654,1655,1656,1657,1658,1659,1660,1661,1662,1663,1664,1665,1666,1667,1668,1669,1670,1671,1672,1673,1674,1675,1676,1677,1678,1679,1680,1681,1682,1683,1684,1685,1686,1687,1688,1689,1690,1691,1692] --policy.device=cpu
+W1202 19:57:24.456000 40560 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+INFO 2026-12-02 19:57:28 ot_train.py:565 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
+                 'compile': {'backend': 'inductor',
+                             'enabled': False,
+                             'mode': None,
+                             'regional': True},
+                 'ddp': {'find_unused_parameters': True,
+                         'gradient_as_bucket_view': False,
+                         'static_graph': False},
+                 'fsdp': {'cpu_offload': False,
+                          'ignored_modules': None,
+                          'min_num_params': None,
+                          'mixed_precision_policy': {'cast_forward_inputs': True,
+                                                     'output_dtype': None,
+                                                     'param_dtype': None,
+                                                     'reduce_dtype': None},
+                          'reshard_after_forward': True,
+                          'wrap_modules': None},
+                 'grad_scaler': {'backoff_factor': 0.5,
+                                 'growth_factor': 2.0,
+                                 'growth_interval': 2000,
+                                 'init_scale': 65536.0},
+                 'gradient_accumulation': {'steps': 1,
+                                           'sync_each_batch': False},
+                 'init_process_group': {'backend': 'nccl',
+                                        'init_method': None,
+                                        'timeout': None},
+                 'mixed_precision': 'no'},
+ 'batch_size': 8,
+ 'checkpoint_format': <CheckpointFormat.SAFETENSORS: 'safetensors'>,
+ 'checkpoint_path': None,
+ 'cudnn_deterministic': False,
+ 'dataloader_multiprocessing_context': 'spawn',
+ 'dataset': {'depth_output_unit': 'mm',
+             'episodes': [1261,
+                          1262,
+                          1263,
+                          1264,
+                          1265,
+                          1266,
+                          1267,
+                          1268,
+                          1269,
+                          1270,
+                          1271,
+                          1272,
+                          1273,
+                          1274,
+                          1275,
+                          1276,
+                          1277,
+                          1278,
+                          1279,
+                          1280,
+                          1281,
+                          1282,
+                          1283,
+                          1284,
+                          1285,
+                          1286,
+                          1287,
+                          1288,
+                          1289,
+                          1290,
+                          1291,
+                          1292,
+                          1293,
+                          1294,
+                          1295,
+                          1296,
+                          1297,
+                          1298,
+                          1299,
+                          1300,
+                          1301,
+                          1302,
+                          1303,
+                          1304,
+                          1305,
+                          1306,
+                          1307,
+                          1308,
+                          1309,
+                          1310,
+                          1311,
+                          1312,
+                          1313,
+                          1314,
+                          1315,
+                          1316,
+                          1317,
+                          1318,
+                          1319,
+                          1320,
+                          1321,
+                          1322,
+                          1323,
+                          1324,
+                          1325,
+                          1326,
+                          1327,
+                          1328,
+                          1329,
+                          1330,
+                          1331,
+                          1332,
+                          1333,
+                          1334,
+                          1335,
+                          1336,
+                          1337,
+                          1338,
+                          1339,
+                          1340,
+                          1341,
+                          1342,
+                          1343,
+                          1344,
+                          1345,
+                          1346,
+                          1347,
+                          1348,
+                          1349,
+                          1350,
+                          1351,
+                          1352,
+                          1353,
+                          1354,
+                          1355,
+                          1356,
+                          1357,
+                          1358,
+                          1359,
+                          1360,
+                          1361,
+                          1362,
+                          1363,
+                          1364,
+                          1365,
+                          1366,
+                          1367,
+                          1368,
+                          1369,
+                          1370,
+                          1371,
+                          1372,
+                          1373,
+                          1374,
+                          1375,
+                          1376,
+                          1377,
+                          1378,
+                          1379,
+                          1380,
+                          1381,
+                          1382,
+                          1383,
+                          1384,
+                          1385,
+                          1386,
+                          1387,
+                          1388,
+                          1389,
+                          1390,
+                          1391,
+                          1392,
+                          1393,
+                          1394,
+                          1395,
+                          1396,
+                          1397,
+                          1398,
+                          1399,
+                          1400,
+                          1401,
+                          1402,
+                          1403,
+                          1404,
+                          1405,
+                          1406,
+                          1407,
+                          1408,
+                          1409,
+                          1410,
+                          1411,
+                          1412,
+                          1413,
+                          1414,
+                          1415,
+                          1416,
+                          1417,
+                          1418,
+                          1419,
+                          1420,
+                          1421,
+                          1422,
+                          1423,
+                          1424,
+                          1425,
+                          1426,
+                          1427,
+                          1428,
+                          1429,
+                          1430,
+                          1431,
+                          1432,
+                          1433,
+                          1434,
+                          1435,
+                          1436,
+                          1437,
+                          1438,
+                          1439,
+                          1440,
+                          1441,
+                          1442,
+                          1443,
+                          1444,
+                          1445,
+                          1446,
+                          1447,
+                          1448,
+                          1449,
+                          1450,
+                          1451,
+                          1452,
+                          1453,
+                          1454,
+                          1455,
+                          1456,
+                          1457,
+                          1458,
+                          1459,
+                          1460,
+                          1461,
+                          1462,
+                          1463,
+                          1464,
+                          1465,
+                          1466,
+                          1467,
+                          1468,
+                          1469,
+                          1470,
+                          1471,
+                          1472,
+                          1473,
+                          1474,
+                          1475,
+                          1476,
+                          1477,
+                          1478,
+                          1479,
+                          1480,
+                          1481,
+                          1482,
+                          1483,
+                          1484,
+                          1485,
+                          1486,
+                          1487,
+                          1488,
+                          1489,
+                          1490,
+                          1491,
+                          1492,
+                          1493,
+                          1494,
+                          1495,
+                          1496,
+                          1497,
+                          1498,
+                          1499,
+                          1500,
+                          1501,
+                          1502,
+                          1503,
+                          1504,
+                          1505,
+                          1506,
+                          1507,
+                          1508,
+                          1509,
+                          1510,
+                          1511,
+                          1512,
+                          1513,
+                          1514,
+                          1515,
+                          1516,
+                          1517,
+                          1518,
+                          1519,
+                          1520,
+                          1521,
+                          1522,
+                          1523,
+                          1524,
+                          1525,
+                          1526,
+                          1527,
+                          1528,
+                          1529,
+                          1530,
+                          1531,
+                          1532,
+                          1533,
+                          1534,
+                          1535,
+                          1536,
+                          1537,
+                          1538,
+                          1539,
+                          1540,
+                          1541,
+                          1542,
+                          1543,
+                          1544,
+                          1545,
+                          1546,
+                          1547,
+                          1548,
+                          1549,
+                          1550,
+                          1551,
+                          1552,
+                          1553,
+                          1554,
+                          1555,
+                          1556,
+                          1557,
+                          1558,
+                          1559,
+                          1560,
+                          1561,
+                          1562,
+                          1563,
+                          1564,
+                          1565,
+                          1566,
+                          1567,
+                          1568,
+                          1569,
+                          1570,
+                          1571,
+                          1572,
+                          1573,
+                          1574,
+                          1575,
+                          1576,
+                          1577,
+                          1578,
+                          1579,
+                          1580,
+                          1581,
+                          1582,
+                          1583,
+                          1584,
+                          1585,
+                          1586,
+                          1587,
+                          1588,
+                          1589,
+                          1590,
+                          1591,
+                          1592,
+                          1593,
+                          1594,
+                          1595,
+                          1596,
+                          1597,
+                          1598,
+                          1599,
+                          1600,
+                          1601,
+                          1602,
+                          1603,
+                          1604,
+                          1605,
+                          1606,
+                          1607,
+                          1608,
+                          1609,
+                          1610,
+                          1611,
+                          1612,
+                          1613,
+                          1614,
+                          1615,
+                          1616,
+                          1617,
+                          1618,
+                          1619,
+                          1620,
+                          1621,
+                          1622,
+                          1623,
+                          1624,
+                          1625,
+                          1626,
+                          1627,
+                          1628,
+                          1629,
+                          1630,
+                          1631,
+                          1632,
+                          1633,
+                          1634,
+                          1635,
+                          1636,
+                          1637,
+                          1638,
+                          1639,
+                          1640,
+                          1641,
+                          1642,
+                          1643,
+                          1644,
+                          1645,
+                          1646,
+                          1647,
+                          1648,
+                          1649,
+                          1650,
+                          1651,
+                          1652,
+                          1653,
+                          1654,
+                          1655,
+                          1656,
+                          1657,
+                          1658,
+                          1659,
+                          1660,
+                          1661,
+                          1662,
+                          1663,
+                          1664,
+                          1665,
+                          1666,
+                          1667,
+                          1668,
+                          1669,
+                          1670,
+                          1671,
+                          1672,
+                          1673,
+                          1674,
+                          1675,
+                          1676,
+                          1677,
+                          1678,
+                          1679,
+                          1680,
+                          1681,
+                          1682,
+                          1683,
+                          1684,
+                          1685,
+                          1686,
+                          1687,
+                          1688,
+                          1689,
+                          1690,
+                          1691,
+                          1692],
+             'eval_split': 0.0,
+             'exclude_episodes': None,
+             'image_transforms': {'backend': 'dataloader',
+                                  'enable': False,
+                                  'gpu_chunk_size': 32,
+                                  'gpu_compile': True,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'lerobot/libero',
+             'repo_type': 'dataset',
+             'return_uint8': False,
+             'revision': None,
+             'root': 'data/libero',
+             'streaming': False,
+             'streaming_byte_budget_gb': 8.0,
+             'streaming_decode_threads': 2,
+             'streaming_decoded_queue_size': 8,
+             'streaming_episode_pool_size': None,
+             'streaming_native_http_connections': None,
+             'streaming_native_http_subranges': 1,
+             'streaming_prefetch_episodes': 8,
+             'streaming_sampling_strategy': <StreamingSamplingStrategy.REMAINING: 'remaining'>,
+             'streaming_sidecar_lock_timeout_s': 1800,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec',
+             'video_decoder_cache_size': None},
+ 'ema': None,
+ 'env': None,
+ 'env_eval_freq': 20000,
+ 'eval': {'batch_size': 14,
+          'max_episode_steps': None,
+          'n_episodes': 50,
+          'recording': False,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'eval_steps': 0,
+ 'job': {'detach': False,
+         'image': 'huggingface/lerobot-gpu:latest',
+         'tags': [],
+         'target': None,
+         'timeout': '2d'},
+ 'job_name': 'cputime',
+ 'log_freq': 1,
+ 'max_eval_samples': 0,
+ 'num_workers': 2,
+ 'optimizer': {'betas': [0.9, 0.95],
+               'eps': 1e-08,
+               'fused': None,
+               'grad_clip_norm': 10.0,
+               'lr': 0.0001,
+               'type': 'adamw',
+               'weight_decay': 1e-10},
+ 'output_dir': 'outputs\\train\\cputime',
+ 'parallelism': {'cfg_parallel': 1,
+                 'context_parallel': {'ring_degree': 1, 'ulysses_degree': 1},
+                 'dp_replicate': 1,
+                 'dp_shard': 1},
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'adapt_to_pi_aloha': False,
+            'add_image_special_tokens': False,
+            'attention_mode': 'cross_attn',
+            'chunk_size': 50,
+            'compile_mode': 'max-autotune',
+            'compile_model': False,
+            'device': 'cpu',
+            'dtype': None,
+            'empty_cameras': 0,
+            'expert_width_multiplier': 0.75,
+            'freeze_vision_encoder': True,
+            'input_features': {'observation.images.camera1': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.images.camera2': {'shape': [3,
+                                                                        256,
+                                                                        256],
+                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
+                               'observation.state': {'shape': [8],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'license': None,
+            'load_vlm_weights': True,
+            'max_action_dim': 32,
+            'max_period': 4.0,
+            'max_state_dim': 32,
+            'min_period': 0.004,
+            'n_action_steps': 50,
+            'n_obs_steps': 1,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'num_expert_layers': 0,
+            'num_steps': 10,
+            'num_vlm_layers': 16,
+            'optimizer_betas': [0.9, 0.95],
+            'optimizer_eps': 1e-08,
+            'optimizer_fused': None,
+            'optimizer_grad_clip_norm': 10.0,
+            'optimizer_lr': 0.0001,
+            'optimizer_weight_decay': 1e-10,
+            'output_features': {'action': {'shape': [6],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pad_language_to': 'max_length',
+            'prefix_length': 0,
+            'pretrained_path': 'models\\smolvla_base',
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': False,
+            'repo_id': None,
+            'resize_imgs_with_padding': [512, 512],
+            'rtc_config': None,
+            'scheduler_decay_lr': 2.5e-06,
+            'scheduler_decay_steps': 30000,
+            'scheduler_warmup_steps': 1000,
+            'self_attn_every_n_layers': 2,
+            'tags': None,
+            'tokenizer_max_length': 48,
+            'train_expert_only': True,
+            'train_state_proj': True,
+            'type': 'smolvla',
+            'use_amp': False,
+            'use_cache': True,
+            'use_delta_joint_actions_aloha': False,
+            'use_peft': False,
+            'vlm_model_name': 'models/SmolVLM2-500M-Video-Instruct'},
+ 'prefetch_factor': 4,
+ 'rename_map': {'observation.images.image': 'observation.images.camera1',
+                'observation.images.image2': 'observation.images.camera2'},
+ 'resume': False,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_checkpoint_to_hub': False,
+ 'save_freq': 1000,
+ 'scheduler': {'decay_lr': 2.5e-06,
+               'num_decay_steps': 30000,
+               'num_warmup_steps': 1000,
+               'peak_lr': 0.0001,
+               'type': 'cosine_decay_with_warmup'},
+ 'seed': 1000,
+ 'steps': 8,
+ 'tf32': True,
+ 'tolerance_s': 0.0001,
+ 'trackio': {'capture_console': True,
+             'disable_artifact': True,
+             'enable': False,
+             'private': None,
+             'project': 'lerobot',
+             'resume': None,
+             'run_name': None,
+             'space_id': None},
+ 'use_policy_training_preset': True}
+INFO 2026-12-02 19:57:28 ot_train.py:572 Logs will be saved locally.
+INFO 2026-12-02 19:57:29 ot_train.py:589 Creating dataset
+INFO 2026-12-02 19:57:29 ot_train.py:628 Creating policy
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading  models/SmolVLM2-500M-Video-Instruct weights ...
+
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]
+Loading weights:   4%|▍         | 22/489 [00:00<00:02, 216.34it/s]
+Loading weights:   9%|▉         | 44/489 [00:00<00:02, 189.44it/s]
+Loading weights:  13%|█▎        | 64/489 [00:00<00:02, 180.13it/s]
+Loading weights:  17%|█▋        | 83/489 [00:00<00:02, 169.97it/s]
+Loading weights:  21%|██        | 101/489 [00:00<00:02, 171.13it/s]
+Loading weights:  24%|██▍       | 119/489 [00:00<00:02, 164.66it/s]
+Loading weights:  28%|██▊       | 136/489 [00:00<00:02, 160.01it/s]
+Loading weights:  33%|███▎      | 159/489 [00:00<00:01, 178.88it/s]
+Loading weights:  37%|███▋      | 181/489 [00:01<00:01, 180.04it/s]
+Loading weights:  42%|████▏     | 204/489 [00:01<00:01, 192.79it/s]
+Loading weights:  46%|████▌     | 226/489 [00:01<00:01, 195.58it/s]
+Loading weights:  50%|█████     | 246/489 [00:01<00:01, 191.05it/s]
+Loading weights:  55%|█████▍    | 268/489 [00:01<00:01, 197.29it/s]
+Loading weights:  59%|█████▉    | 288/489 [00:01<00:01, 188.87it/s]
+Loading weights:  67%|██████▋   | 327/489 [00:01<00:00, 243.05it/s]
+Loading weights:  78%|███████▊  | 381/489 [00:01<00:00, 325.55it/s]
+Loading weights:  87%|████████▋ | 423/489 [00:01<00:00, 331.25it/s]
+Loading weights:  97%|█████████▋| 475/489 [00:02<00:00, 376.84it/s]
+Loading weights: 100%|██████████| 489/489 [00:02<00:00, 241.93it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING 2026-12-02 19:57:40 s\_http.py:1032 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO 2026-12-02 19:57:40 ot_train.py:723 Creating optimizer and scheduler
+INFO 2026-12-02 19:57:40 hedulers.py:156 Auto-scaling LR scheduler: num_training_steps (8) < num_decay_steps (30000). Scaling warmup: 1000 → 0, decay: 30000 → 8 (scale factor: 0.000)
+INFO 2026-12-02 19:57:40 ot_train.py:784 Output dir: outputs\train\cputime
+INFO 2026-12-02 19:57:40 ot_train.py:791 cfg.steps=8 (8)
+INFO 2026-12-02 19:57:40 ot_train.py:792 dataset.num_frames=52970 (53K)
+INFO 2026-12-02 19:57:40 ot_train.py:793 dataset.num_episodes=432
+INFO 2026-12-02 19:57:40 ot_train.py:794 Effective batch size: 8 x 1 dp workers x 1 grad accum = 8 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-12-02 19:57:40 ot_train.py:799 num_learnable_params=99880992 (100M)
+INFO 2026-12-02 19:57:40 ot_train.py:800 num_total_params=450046176 (450M)
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+
+Training:   0%|          | 0/8 [00:00<?, ?step/s]INFO 2026-12-02 19:57:40 ot_train.py:848 Start offline training on a fixed dataset, with effective batch size: 8
+W1202 19:57:51.319000 12680 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1202 19:58:01.653000 47020 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Scripts\lerobot-train.exe\__main__.py", line 10, in <module>
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\scripts\lerobot_train.py", line 1073, in main
+    train()
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\configs\parser.py", line 468, in wrapper_inner
+    response = fn(cfg, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\scripts\lerobot_train.py", line 854, in train
+    batch = next(dl_iter)
+            ^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\utils\utils.py", line 300, in cycle
+    yield next(iterator)
+          ^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\accelerate\data_loader.py", line 575, in __iter__
+    current_batch = next(dataloader_iter)
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\utils\data\dataloader.py", line 741, in __next__
+    data = self._next_data()
+           ^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\utils\data\dataloader.py", line 1548, in _next_data
+    return self._process_data(data, worker_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\utils\data\dataloader.py", line 1586, in _process_data
+    data.reraise()
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_utils.py", line 785, in reraise
+    raise exception
+RuntimeError: Caught RuntimeError in DataLoader worker process 0.
+Original Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\utils\data\_utils\worker.py", line 358, in _worker_loop
+    data = fetcher.fetch(index)  # type: ignore[possibly-undefined]
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\utils\data\_utils\fetch.py", line 52, in fetch
+    data = self.dataset.__getitems__(possibly_batched_index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\datasets\lerobot_dataset.py", line 605, in __getitems__
+    return self._ensure_reader().get_items(list(indices))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\datasets\dataset_reader.py", line 524, in get_items
+    item.update(self._query_videos(query_ts, ep_idx))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\datasets\dataset_reader.py", line 462, in _query_videos
+    return dict(f.result() for f in futures)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\datasets\dataset_reader.py", line 462, in <genexpr>
+    return dict(f.result() for f in futures)
+                ^^^^^^^^^^
+  File "C:\Users\adhit\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\adhit\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\adhit\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\datasets\dataset_reader.py", line 439, in _decode_single
+    frames = decode_video_frames(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\datasets\video_utils.py", line 158, in decode_video_frames
+    return decode_video_frames_torchcodec(video_path, timestamps, tolerance_s, return_uint8=return_uint8)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\datasets\video_utils.py", line 444, in decode_video_frames_torchcodec
+    decoder = decoder_cache.get_decoder(str(video_path))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\lerobot\datasets\video_utils.py", line 375, in get_decoder
+    decoder = VideoDecoder(file_handle, seek_mode="approximate")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\decoders\_video_decoder.py", line 248, in __init__
+    ) = create_video_decoder(
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\_core\_decoder_utils.py", line 232, in create_video_decoder
+    decoder = create_decoder(source=source, seek_mode=seek_mode)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\_core\_decoder_utils.py", line 50, in create_decoder
+    load_core_libraries()
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\_internally_replaced_utils.py", line 145, in load_core_libraries
+    raise RuntimeError(
+RuntimeError: Could not load libtorchcodec. Likely causes:
+          1. FFmpeg is not properly installed in your environment. We support
+             versions 4, 5, 6, 7, 8, and 9, and we attempt to load libtorchcodec
+             for each of those versions. Errors for versions not installed on
+             your system are expected; only the error for your installed FFmpeg
+             version is relevant. On Windows, ensure you've installed the
+             "full-shared" version which ships DLLs.
+          2. The PyTorch version (2.11.0+cu128) is not compatible with
+             this version of TorchCodec. Refer to the version compatibility
+             table:
+             https://github.com/pytorch/torchcodec?tab=readme-ov-file#installing-torchcodec.
+          3. Another runtime dependency; see exceptions below.
+
+        The following exceptions were raised as we tried to load libtorchcodec:
+        
+[start of libtorchcodec loading traceback]
+FFmpeg version 9:
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1503, in load_library
+    ctypes.CDLL(path)
+  File "C:\Users\adhit\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\ctypes\__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: Could not find module 'C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core9.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\_internally_replaced_utils.py", line 132, in load_core_libraries
+    torch.ops.load_library(core_library_path)
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1505, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core9.dll
+
+FFmpeg version 8:
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1503, in load_library
+    ctypes.CDLL(path)
+  File "C:\Users\adhit\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\ctypes\__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: Could not find module 'C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core8.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\_internally_replaced_utils.py", line 132, in load_core_libraries
+    torch.ops.load_library(core_library_path)
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1505, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core8.dll
+
+FFmpeg version 7:
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1503, in load_library
+    ctypes.CDLL(path)
+  File "C:\Users\adhit\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\ctypes\__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: Could not find module 'C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core7.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\_internally_replaced_utils.py", line 132, in load_core_libraries
+    torch.ops.load_library(core_library_path)
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1505, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core7.dll
+
+FFmpeg version 6:
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1503, in load_library
+    ctypes.CDLL(path)
+  File "C:\Users\adhit\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\ctypes\__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: Could not find module 'C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core6.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\_internally_replaced_utils.py", line 132, in load_core_libraries
+    torch.ops.load_library(core_library_path)
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1505, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core6.dll
+
+FFmpeg version 5:
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1503, in load_library
+    ctypes.CDLL(path)
+  File "C:\Users\adhit\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\ctypes\__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: Could not find module 'C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core5.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\_internally_replaced_utils.py", line 132, in load_core_libraries
+    torch.ops.load_library(core_library_path)
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1505, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core5.dll
+
+FFmpeg version 4:
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1503, in load_library
+    ctypes.CDLL(path)
+  File "C:\Users\adhit\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\ctypes\__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: Could not find module 'C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core4.dll' (or one of its dependencies). Try using the full path with constructor syntax.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\_internally_replaced_utils.py", line 132, in load_core_libraries
+    torch.ops.load_library(core_library_path)
+  File "C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torch\_ops.py", line 1505, in load_library
+    raise OSError(f"Could not load this library: {path}") from e
+OSError: Could not load this library: C:\AdhityaLaptop\Coding\smolvla-libero\.venv\Lib\site-packages\torchcodec\libtorchcodec_core4.dll
+[end of libtorchcodec loading traceback].
+
+
+Training:   0%|          | 0/8 [00:22<?, ?step/s]
+# exit code 1
