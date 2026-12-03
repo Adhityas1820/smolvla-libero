@@ -130,3 +130,5 @@ I first did a trail run with --policy.n_action_steps=25 and --policy.n_action_st
 ---
 
 Code, logs and videos: https://github.com/Adhityas1820/smolvla-libero
+
+**AI use.** I used Claude (Anthropic) as a coding assistant. It set up the environment, including the Windows fixes for LIBERO and the `vla.py` wrapper around LeRobot's train/eval commands. It also wrote the sweep and plotting scripts, and drafted some of the report's explanatory text. I ran the training and evaluations. I watched the rollout videos and identified the failure mode (no self-correction after a missed grasp, especially at the cabinet rim in task 4). Both improvement ideas were mine: replanning more often (tested here) and a planner model that breaks the task into checked subtasks (future work).
